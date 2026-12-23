@@ -443,6 +443,7 @@ td .delta-sub { display: block; margin: 1px 0 0; }
 .bar { flex: none; width: 60px; height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 .bar-warn i { background: var(--warn-solid); }
+.bar-neg i { background: var(--neg-solid); }
 .tbl-foot { margin-top: 10px; font-size: var(--fs-xs); color: var(--muted); }
 .table-card.tone-pos .card-head h3::before, .table-card.tone-neg .card-head h3::before {
   content: "▲"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px;

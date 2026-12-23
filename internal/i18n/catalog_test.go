@@ -15,7 +15,7 @@ func init() {
 	for _, w := range strings.Fields(`GEO SEO UX Core Web Vitals mobile Mobile Citations CTR Engagement Actions Date
 		Impressions Notes AI Overview Page Pages Position Sessions Sitemap Sitemaps Messages Logo Menu Services Stable
 		GA4 Google Maps Top Bing Shopping Merchant Center Suggestion Webmaster Tools Analytics Business Profile Search
-		Console places via action actions s`) {
+		Console places via action actions s Ads Conversions`) {
 		sameWords[w] = true
 	}
 }

@@ -27,7 +27,7 @@ func TestBusinessProfileSection(t *testing.T) {
 		s := mustRender(t, example.Demo(lang), Options{})
 		ids := sectionIDs(s)
 		i := slices.Index(ids, "sec-business_profile")
-		if i < 0 || ids[i-1] != "sec-merchant_center" || ids[i+1] != "sec-geo" {
+		if i < 0 || ids[i-1] != "sec-merchant_center" || ids[i+1] != "sec-google_ads" {
 			t.Fatalf("%s: business_profile section misplaced in %v", lang, ids)
 		}
 		sec := gbpSection(t, s)
@@ -66,7 +66,7 @@ func TestBusinessProfileSection(t *testing.T) {
 
 func TestBusinessProfileAbsentOrHidden(t *testing.T) {
 	r := example.Demo("en")
-	r.BusinessProfile = nil
+	r.BusinessProfile, r.GoogleAds = nil, nil
 	s := mustRender(t, r, Options{})
 	if strings.Contains(s, `id="sec-business_profile"`) || strings.Contains(s, "Google profile actions") || strings.Contains(s, "local pack") || strings.Contains(s, "Google Business Profile") {
 		t.Error("no Business Profile data: no section, no KPI card, no glossary terms, no cover source")

@@ -43,6 +43,7 @@ func demo(lang string) *model.Report {
 		GEO:            geo(lang, ga),
 	}
 	r.BusinessProfile = businessProfile(lang)
+	r.GoogleAds = googleAds(lang)
 	r.Narrative = narrative(lang, r)
 	r.Sections = sections(lang)
 	return r

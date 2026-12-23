@@ -122,6 +122,9 @@ func (r *Report) Normalize() {
 	if bp := r.BusinessProfile; bp != nil {
 		bp.Normalize()
 	}
+	if ads := r.GoogleAds; ads != nil {
+		ads.Normalize()
+	}
 	for i := range r.Sections {
 		s := &r.Sections[i]
 		if s.ID == "" {
@@ -232,8 +235,8 @@ func (r *Report) Validate() (errs []string, warnings []string) {
 	if o := r.Options; o != nil && strings.TrimSpace(o.DefaultView) != "" && NormView(o.DefaultView) == "" {
 		warnings = append(warnings, fmt.Sprintf("options.default_view %q is not supported (essential or advanced), essential is used", o.DefaultView))
 	}
-	if r.SearchConsole == nil && r.Bing == nil && r.Analytics == nil && r.MerchantCenter == nil && r.BusinessProfile == nil && r.GEO == nil {
-		warnings = append(warnings, "no data provided: add search_console, bing, analytics, merchant_center, business_profile and/or geo")
+	if r.SearchConsole == nil && r.Bing == nil && r.Analytics == nil && r.MerchantCenter == nil && r.BusinessProfile == nil && r.GoogleAds == nil && r.GEO == nil {
+		warnings = append(warnings, "no data provided: add search_console, bing, analytics, merchant_center, business_profile, google_ads and/or geo")
 	}
 	if sc := r.SearchConsole; sc != nil {
 		warnings = append(warnings, searchWarnings("search_console", sc.Totals)...)
@@ -261,6 +264,9 @@ func (r *Report) Validate() (errs []string, warnings []string) {
 	}
 	if bp := r.BusinessProfile; bp != nil {
 		warnings = append(warnings, bp.warnings()...)
+	}
+	if ads := r.GoogleAds; ads != nil {
+		warnings = append(warnings, ads.warnings()...)
 	}
 	if a := r.Analytics; a != nil && a.Totals.EngagementRate != nil && a.Totals.EngagementRate.Current > 0 && a.Totals.EngagementRate.Current <= 1 {
 		warnings = append(warnings, "analytics.totals.engagement_rate looks like a ratio: it must be in percent (62.5 = 62.5%)")

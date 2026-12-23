@@ -68,6 +68,8 @@ func sectionIcon(id string) template.HTML {
 		return icoBag
 	case "business_profile":
 		return icoStore
+	case "google_ads":
+		return icoMegaphone
 	case "analytics":
 		return icoChart
 	case "channels":
@@ -176,6 +178,15 @@ func kpiIcon(key string) template.HTML {
 		return icoBag
 	case strings.HasPrefix(key, "gbp."):
 		return icoPin
+	}
+	if strings.HasPrefix(key, "gads.") {
+		switch k {
+		case "cost", "avg_cpc", "cost_per_conversion", "conversion_value", "roas":
+			return icoCoin
+		case "conversions", "conversion_rate":
+			return icoTarget
+		}
+		return icoMegaphone
 	}
 	switch k {
 	case "clicks":

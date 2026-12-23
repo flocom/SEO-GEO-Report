@@ -3,6 +3,7 @@ package render
 import (
 	"html/template"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -287,7 +288,7 @@ func (b *builder) geoKPIs() []kpiCard {
 // indicators; the Google Shopping clicks card is added on purpose).
 func (b *builder) allKPIs() []kpiCard {
 	var all []kpiCard
-	for _, cards := range [][]kpiCard{b.gscKPIs(), b.ga4KPIs(), b.geoKPIs(), b.bingKPIs(), b.gmcKPIs(), b.gbpKPIs()} {
+	for _, cards := range [][]kpiCard{b.gscKPIs(), b.ga4KPIs(), b.geoKPIs(), b.bingKPIs(), b.gmcKPIs(), b.gbpKPIs(), b.gadsKPIs()} {
 		all = append(all, cards...)
 	}
 	return all
@@ -322,7 +323,7 @@ func (b *builder) summary() *section {
 	}
 	// The headline numbers duplicate the KPI cards that follow; they are only
 	// shown when the KPI section is hidden.
-	for _, k := range []string{"gsc.clicks", "gsc.position", "ga4.sessions", "ga4.organic_sessions", "ga4.key_events", "geo.ai_sessions", "geo.citation_rate", "gsc.impressions", "gmc.clicks", "gbp.interactions", "gbp.views"} {
+	for _, k := range []string{"gsc.clicks", "gsc.position", "ga4.sessions", "ga4.organic_sessions", "ga4.key_events", "geo.ai_sessions", "geo.citation_rate", "gsc.impressions", "gmc.clicks", "gbp.interactions", "gbp.views", "gads.conversions", "gads.clicks"} {
 		if c, ok := all[k]; ok && len(h.Stats) < 4 && b.r.SectionHidden("kpis") {
 			c.Spark, c.Explain, c.Prev = "", "", ""
 			h.Stats = append(h.Stats, c)
@@ -365,7 +366,7 @@ func (b *builder) summary() *section {
 		s.Blocks = append([]block{b.legend()}, s.Blocks...)
 	}
 	if len(s.Blocks) == 0 {
-		if b.r.SearchConsole == nil && b.r.Bing == nil && b.r.Analytics == nil && b.r.MerchantCenter == nil && b.r.BusinessProfile == nil && b.r.GEO == nil {
+		if b.r.SearchConsole == nil && b.r.Bing == nil && b.r.Analytics == nil && b.r.MerchantCenter == nil && b.r.BusinessProfile == nil && b.r.GoogleAds == nil && b.r.GEO == nil {
 			s.Blocks = append(s.Blocks, block{Kind: "callouts", Span: 12, Callouts: []callout{{Tone: "info", Icon: icoInfo, Title: b.t("empty.title"), Text: b.t("empty.text")}}})
 			return s
 		}
@@ -428,6 +429,9 @@ func (b *builder) periodLine() string {
 // ---------------------------------------------------------------------------
 // KPIs
 
+// maxPart1Cards is the number of key indicators that fit on one row.
+const maxPart1Cards = 8
+
 func (b *builder) kpis() *section {
 	s := &section{ID: "kpis"}
 	all := map[string]kpiCard{}
@@ -453,11 +457,21 @@ func (b *builder) kpis() *section {
 		preferred = append(preferred, k)
 		limit++
 	}
+	// So is the result of the ads (conversions, else clicks). The row holds
+	// at most eight cards: the average ranking then gives up its place (it
+	// stays in part 2).
+	if k := b.gadsPart1Key(); k != "" {
+		preferred = append(preferred, k)
+		if limit++; limit > maxPart1Cards {
+			limit = maxPart1Cards
+			preferred = slices.DeleteFunc(preferred, func(k string) bool { return k == "gsc.position" })
+		}
+	}
 	var cards []kpiCard
 	used := map[string]bool{}
 	gbpKept := gbpPart1Keys(all) // at most 3 Business Profile cards in part 1
 	for _, k := range append(preferred, order...) {
-		if gbpSkipped(k, gbpKept) {
+		if gbpSkipped(k, gbpKept) || gadsSkipped(k) {
 			continue
 		}
 		if c, ok := all[k]; ok && !used[k] && len(cards) < limit {

@@ -8882,6 +8882,1805 @@
       }
     ]
   },
+  "google_ads": {
+    "totals": {
+      "clicks": {
+        "current": 12206,
+        "previous": 11278
+      },
+      "impressions": {
+        "current": 392977,
+        "previous": 364577
+      },
+      "cost": {
+        "current": 5745.82,
+        "previous": 5160.94
+      },
+      "conversions": {
+        "current": 284,
+        "previous": 215
+      },
+      "conversion_value": {
+        "current": 24146,
+        "previous": 17711
+      },
+      "impression_share": {
+        "current": 58,
+        "previous": 51
+      },
+      "lost_is_budget": {
+        "current": 17,
+        "previous": 24
+      },
+      "lost_is_rank": {
+        "current": 25,
+        "previous": 25
+      }
+    },
+    "daily": [
+      {
+        "date": "2026-07-01",
+        "clicks": 136,
+        "impressions": 4251,
+        "cost": 63.4,
+        "conversions": 3,
+        "conversion_value": 222
+      },
+      {
+        "date": "2026-07-02",
+        "clicks": 135,
+        "impressions": 4297,
+        "cost": 61.92,
+        "conversions": 2,
+        "conversion_value": 177
+      },
+      {
+        "date": "2026-07-03",
+        "clicks": 117,
+        "impressions": 3960,
+        "cost": 53.85,
+        "conversions": 4,
+        "conversion_value": 372
+      },
+      {
+        "date": "2026-07-04",
+        "clicks": 105,
+        "impressions": 3306,
+        "cost": 51.78,
+        "conversions": 3,
+        "conversion_value": 237
+      },
+      {
+        "date": "2026-07-05",
+        "clicks": 118,
+        "impressions": 3648,
+        "cost": 57.76,
+        "conversions": 4,
+        "conversion_value": 379
+      },
+      {
+        "date": "2026-07-06",
+        "clicks": 149,
+        "impressions": 4618,
+        "cost": 68.68,
+        "conversions": 3,
+        "conversion_value": 229
+      },
+      {
+        "date": "2026-07-07",
+        "clicks": 137,
+        "impressions": 4377,
+        "cost": 62.82,
+        "conversions": 4,
+        "conversion_value": 302
+      },
+      {
+        "date": "2026-07-08",
+        "clicks": 135,
+        "impressions": 4312,
+        "cost": 62.76,
+        "conversions": 5,
+        "conversion_value": 364
+      },
+      {
+        "date": "2026-07-09",
+        "clicks": 130,
+        "impressions": 4323,
+        "cost": 61.09,
+        "conversions": 2,
+        "conversion_value": 152
+      },
+      {
+        "date": "2026-07-10",
+        "clicks": 123,
+        "impressions": 3904,
+        "cost": 60.52,
+        "conversions": 4,
+        "conversion_value": 348
+      },
+      {
+        "date": "2026-07-11",
+        "clicks": 108,
+        "impressions": 3650,
+        "cost": 50.89,
+        "conversions": 3,
+        "conversion_value": 252
+      },
+      {
+        "date": "2026-07-12",
+        "clicks": 131,
+        "impressions": 4194,
+        "cost": 60.5,
+        "conversions": 3,
+        "conversion_value": 241
+      },
+      {
+        "date": "2026-07-13",
+        "clicks": 148,
+        "impressions": 4655,
+        "cost": 72.89,
+        "conversions": 2,
+        "conversion_value": 195
+      },
+      {
+        "date": "2026-07-14",
+        "clicks": 150,
+        "impressions": 4674,
+        "cost": 71.47,
+        "conversions": 3,
+        "conversion_value": 224
+      },
+      {
+        "date": "2026-07-15",
+        "clicks": 131,
+        "impressions": 4113,
+        "cost": 60.76,
+        "conversions": 2,
+        "conversion_value": 173
+      },
+      {
+        "date": "2026-07-16",
+        "clicks": 135,
+        "impressions": 4339,
+        "cost": 62.16,
+        "conversions": 4,
+        "conversion_value": 377
+      },
+      {
+        "date": "2026-07-17",
+        "clicks": 119,
+        "impressions": 3780,
+        "cost": 57.94,
+        "conversions": 4,
+        "conversion_value": 351
+      },
+      {
+        "date": "2026-07-18",
+        "clicks": 103,
+        "impressions": 3160,
+        "cost": 49.12,
+        "conversions": 2,
+        "conversion_value": 199
+      },
+      {
+        "date": "2026-07-19",
+        "clicks": 127,
+        "impressions": 3974,
+        "cost": 59.72,
+        "conversions": 2,
+        "conversion_value": 156
+      },
+      {
+        "date": "2026-07-20",
+        "clicks": 142,
+        "impressions": 4790,
+        "cost": 66.88,
+        "conversions": 3,
+        "conversion_value": 238
+      },
+      {
+        "date": "2026-07-21",
+        "clicks": 138,
+        "impressions": 4514,
+        "cost": 66.96,
+        "conversions": 3,
+        "conversion_value": 268
+      },
+      {
+        "date": "2026-07-22",
+        "clicks": 149,
+        "impressions": 4886,
+        "cost": 71.08,
+        "conversions": 3,
+        "conversion_value": 238
+      },
+      {
+        "date": "2026-07-23",
+        "clicks": 128,
+        "impressions": 4143,
+        "cost": 61.5,
+        "conversions": 4,
+        "conversion_value": 351
+      },
+      {
+        "date": "2026-07-24",
+        "clicks": 122,
+        "impressions": 3871,
+        "cost": 54.69,
+        "conversions": 3,
+        "conversion_value": 224
+      },
+      {
+        "date": "2026-07-25",
+        "clicks": 106,
+        "impressions": 3440,
+        "cost": 49.68,
+        "conversions": 2,
+        "conversion_value": 169
+      },
+      {
+        "date": "2026-07-26",
+        "clicks": 137,
+        "impressions": 4268,
+        "cost": 61.78,
+        "conversions": 3,
+        "conversion_value": 277
+      },
+      {
+        "date": "2026-07-27",
+        "clicks": 148,
+        "impressions": 4909,
+        "cost": 66.27,
+        "conversions": 5,
+        "conversion_value": 390
+      },
+      {
+        "date": "2026-07-28",
+        "clicks": 148,
+        "impressions": 5004,
+        "cost": 70.93,
+        "conversions": 3,
+        "conversion_value": 269
+      },
+      {
+        "date": "2026-07-29",
+        "clicks": 144,
+        "impressions": 4854,
+        "cost": 69.98,
+        "conversions": 4,
+        "conversion_value": 321
+      },
+      {
+        "date": "2026-07-30",
+        "clicks": 129,
+        "impressions": 4320,
+        "cost": 59.85,
+        "conversions": 3,
+        "conversion_value": 283
+      },
+      {
+        "date": "2026-07-31",
+        "clicks": 131,
+        "impressions": 4041,
+        "cost": 63.7,
+        "conversions": 2,
+        "conversion_value": 192
+      },
+      {
+        "date": "2026-08-01",
+        "clicks": 108,
+        "impressions": 3321,
+        "cost": 49.79,
+        "conversions": 3,
+        "conversion_value": 296
+      },
+      {
+        "date": "2026-08-02",
+        "clicks": 135,
+        "impressions": 4490,
+        "cost": 64.88,
+        "conversions": 2,
+        "conversion_value": 143
+      },
+      {
+        "date": "2026-08-03",
+        "clicks": 151,
+        "impressions": 4886,
+        "cost": 69.7,
+        "conversions": 3,
+        "conversion_value": 288
+      },
+      {
+        "date": "2026-08-04",
+        "clicks": 147,
+        "impressions": 4648,
+        "cost": 68.63,
+        "conversions": 4,
+        "conversion_value": 361
+      },
+      {
+        "date": "2026-08-05",
+        "clicks": 134,
+        "impressions": 4170,
+        "cost": 60.32,
+        "conversions": 2,
+        "conversion_value": 178
+      },
+      {
+        "date": "2026-08-06",
+        "clicks": 133,
+        "impressions": 4214,
+        "cost": 59.48,
+        "conversions": 5,
+        "conversion_value": 512
+      },
+      {
+        "date": "2026-08-07",
+        "clicks": 130,
+        "impressions": 4207,
+        "cost": 60.89,
+        "conversions": 4,
+        "conversion_value": 385
+      },
+      {
+        "date": "2026-08-08",
+        "clicks": 107,
+        "impressions": 3326,
+        "cost": 49.85,
+        "conversions": 3,
+        "conversion_value": 240
+      },
+      {
+        "date": "2026-08-09",
+        "clicks": 123,
+        "impressions": 3772,
+        "cost": 59.1,
+        "conversions": 3,
+        "conversion_value": 229
+      },
+      {
+        "date": "2026-08-10",
+        "clicks": 141,
+        "impressions": 4516,
+        "cost": 68.49,
+        "conversions": 3,
+        "conversion_value": 265
+      },
+      {
+        "date": "2026-08-11",
+        "clicks": 152,
+        "impressions": 4897,
+        "cost": 74.42,
+        "conversions": 2,
+        "conversion_value": 164
+      },
+      {
+        "date": "2026-08-12",
+        "clicks": 151,
+        "impressions": 4764,
+        "cost": 69.11,
+        "conversions": 2,
+        "conversion_value": 191
+      },
+      {
+        "date": "2026-08-13",
+        "clicks": 142,
+        "impressions": 4797,
+        "cost": 67.85,
+        "conversions": 3,
+        "conversion_value": 259
+      },
+      {
+        "date": "2026-08-14",
+        "clicks": 133,
+        "impressions": 4138,
+        "cost": 60.64,
+        "conversions": 2,
+        "conversion_value": 195
+      },
+      {
+        "date": "2026-08-15",
+        "clicks": 108,
+        "impressions": 3379,
+        "cost": 52.69,
+        "conversions": 2,
+        "conversion_value": 174
+      },
+      {
+        "date": "2026-08-16",
+        "clicks": 133,
+        "impressions": 4350,
+        "cost": 60.25,
+        "conversions": 4,
+        "conversion_value": 287
+      },
+      {
+        "date": "2026-08-17",
+        "clicks": 144,
+        "impressions": 4716,
+        "cost": 68.87,
+        "conversions": 4,
+        "conversion_value": 355
+      },
+      {
+        "date": "2026-08-18",
+        "clicks": 152,
+        "impressions": 4821,
+        "cost": 71.85,
+        "conversions": 2,
+        "conversion_value": 164
+      },
+      {
+        "date": "2026-08-19",
+        "clicks": 147,
+        "impressions": 4649,
+        "cost": 72.52,
+        "conversions": 3,
+        "conversion_value": 220
+      },
+      {
+        "date": "2026-08-20",
+        "clicks": 133,
+        "impressions": 4142,
+        "cost": 62.02,
+        "conversions": 3,
+        "conversion_value": 240
+      },
+      {
+        "date": "2026-08-21",
+        "clicks": 133,
+        "impressions": 4187,
+        "cost": 63.07,
+        "conversions": 2,
+        "conversion_value": 189
+      },
+      {
+        "date": "2026-08-22",
+        "clicks": 113,
+        "impressions": 3590,
+        "cost": 54.24,
+        "conversions": 3,
+        "conversion_value": 245
+      },
+      {
+        "date": "2026-08-23",
+        "clicks": 125,
+        "impressions": 3973,
+        "cost": 56.22,
+        "conversions": 3,
+        "conversion_value": 211
+      },
+      {
+        "date": "2026-08-24",
+        "clicks": 145,
+        "impressions": 4887,
+        "cost": 64.88,
+        "conversions": 5,
+        "conversion_value": 491
+      },
+      {
+        "date": "2026-08-25",
+        "clicks": 158,
+        "impressions": 5097,
+        "cost": 71.09,
+        "conversions": 3,
+        "conversion_value": 226
+      },
+      {
+        "date": "2026-08-26",
+        "clicks": 150,
+        "impressions": 5053,
+        "cost": 71.88,
+        "conversions": 4,
+        "conversion_value": 305
+      },
+      {
+        "date": "2026-08-27",
+        "clicks": 143,
+        "impressions": 4437,
+        "cost": 66.72,
+        "conversions": 3,
+        "conversion_value": 306
+      },
+      {
+        "date": "2026-08-28",
+        "clicks": 133,
+        "impressions": 4176,
+        "cost": 63.76,
+        "conversions": 4,
+        "conversion_value": 276
+      },
+      {
+        "date": "2026-08-29",
+        "clicks": 122,
+        "impressions": 4035,
+        "cost": 58.64,
+        "conversions": 3,
+        "conversion_value": 234
+      },
+      {
+        "date": "2026-08-30",
+        "clicks": 140,
+        "impressions": 4297,
+        "cost": 66.6,
+        "conversions": 5,
+        "conversion_value": 453
+      },
+      {
+        "date": "2026-08-31",
+        "clicks": 151,
+        "impressions": 4793,
+        "cost": 71.56,
+        "conversions": 5,
+        "conversion_value": 355
+      },
+      {
+        "date": "2026-09-01",
+        "clicks": 150,
+        "impressions": 5030,
+        "cost": 72.34,
+        "conversions": 5,
+        "conversion_value": 400
+      },
+      {
+        "date": "2026-09-02",
+        "clicks": 156,
+        "impressions": 5007,
+        "cost": 70.46,
+        "conversions": 4,
+        "conversion_value": 278
+      },
+      {
+        "date": "2026-09-03",
+        "clicks": 134,
+        "impressions": 4108,
+        "cost": 61.81,
+        "conversions": 3,
+        "conversion_value": 249
+      },
+      {
+        "date": "2026-09-04",
+        "clicks": 132,
+        "impressions": 4378,
+        "cost": 60.97,
+        "conversions": 3,
+        "conversion_value": 279
+      },
+      {
+        "date": "2026-09-05",
+        "clicks": 117,
+        "impressions": 3725,
+        "cost": 56.21,
+        "conversions": 3,
+        "conversion_value": 256
+      },
+      {
+        "date": "2026-09-06",
+        "clicks": 140,
+        "impressions": 4390,
+        "cost": 65.14,
+        "conversions": 3,
+        "conversion_value": 301
+      },
+      {
+        "date": "2026-09-07",
+        "clicks": 145,
+        "impressions": 4891,
+        "cost": 68.58,
+        "conversions": 2,
+        "conversion_value": 165
+      },
+      {
+        "date": "2026-09-08",
+        "clicks": 158,
+        "impressions": 5193,
+        "cost": 72.47,
+        "conversions": 3,
+        "conversion_value": 292
+      },
+      {
+        "date": "2026-09-09",
+        "clicks": 145,
+        "impressions": 4868,
+        "cost": 69.35,
+        "conversions": 4,
+        "conversion_value": 355
+      },
+      {
+        "date": "2026-09-10",
+        "clicks": 151,
+        "impressions": 4968,
+        "cost": 72.59,
+        "conversions": 2,
+        "conversion_value": 190
+      },
+      {
+        "date": "2026-09-11",
+        "clicks": 123,
+        "impressions": 4020,
+        "cost": 56.53,
+        "conversions": 2,
+        "conversion_value": 144
+      },
+      {
+        "date": "2026-09-12",
+        "clicks": 116,
+        "impressions": 3654,
+        "cost": 55.59,
+        "conversions": 2,
+        "conversion_value": 182
+      },
+      {
+        "date": "2026-09-13",
+        "clicks": 140,
+        "impressions": 4463,
+        "cost": 66.94,
+        "conversions": 3,
+        "conversion_value": 276
+      },
+      {
+        "date": "2026-09-14",
+        "clicks": 150,
+        "impressions": 4724,
+        "cost": 72.09,
+        "conversions": 5,
+        "conversion_value": 372
+      },
+      {
+        "date": "2026-09-15",
+        "clicks": 148,
+        "impressions": 4933,
+        "cost": 67.88,
+        "conversions": 5,
+        "conversion_value": 459
+      },
+      {
+        "date": "2026-09-16",
+        "clicks": 140,
+        "impressions": 4507,
+        "cost": 66.18,
+        "conversions": 3,
+        "conversion_value": 226
+      },
+      {
+        "date": "2026-09-17",
+        "clicks": 137,
+        "impressions": 4602,
+        "cost": 65.23,
+        "conversions": 2,
+        "conversion_value": 205
+      },
+      {
+        "date": "2026-09-18",
+        "clicks": 134,
+        "impressions": 4510,
+        "cost": 64.17,
+        "conversions": 2,
+        "conversion_value": 164
+      },
+      {
+        "date": "2026-09-19",
+        "clicks": 117,
+        "impressions": 3741,
+        "cost": 55.9,
+        "conversions": 2,
+        "conversion_value": 181
+      },
+      {
+        "date": "2026-09-20",
+        "clicks": 134,
+        "impressions": 4319,
+        "cost": 64.39,
+        "conversions": 5,
+        "conversion_value": 360
+      },
+      {
+        "date": "2026-09-21",
+        "clicks": 165,
+        "impressions": 5368,
+        "cost": 75.97,
+        "conversions": 3,
+        "conversion_value": 307
+      },
+      {
+        "date": "2026-09-22",
+        "clicks": 150,
+        "impressions": 4973,
+        "cost": 70.77,
+        "conversions": 4,
+        "conversion_value": 393
+      },
+      {
+        "date": "2026-09-23",
+        "clicks": 155,
+        "impressions": 5243,
+        "cost": 73.07,
+        "conversions": 3,
+        "conversion_value": 212
+      },
+      {
+        "date": "2026-09-24",
+        "clicks": 140,
+        "impressions": 4573,
+        "cost": 64.42,
+        "conversions": 3,
+        "conversion_value": 229
+      },
+      {
+        "date": "2026-09-25",
+        "clicks": 129,
+        "impressions": 3957,
+        "cost": 61.44,
+        "conversions": 3,
+        "conversion_value": 302
+      },
+      {
+        "date": "2026-09-26",
+        "clicks": 129,
+        "impressions": 4023,
+        "cost": 63.04,
+        "conversions": 3,
+        "conversion_value": 288
+      },
+      {
+        "date": "2026-09-27",
+        "clicks": 147,
+        "impressions": 4864,
+        "cost": 67.3,
+        "conversions": 2,
+        "conversion_value": 191
+      },
+      {
+        "date": "2026-09-28",
+        "clicks": 148,
+        "impressions": 4642,
+        "cost": 71.65,
+        "conversions": 4,
+        "conversion_value": 283
+      }
+    ],
+    "previous_daily": [
+      {
+        "date": "2026-04-02",
+        "clicks": 121,
+        "impressions": 3836,
+        "cost": 52.95,
+        "conversions": 2,
+        "conversion_value": 146
+      },
+      {
+        "date": "2026-04-03",
+        "clicks": 113,
+        "impressions": 3710,
+        "cost": 52.22,
+        "conversions": 2,
+        "conversion_value": 165
+      },
+      {
+        "date": "2026-04-04",
+        "clicks": 105,
+        "impressions": 3373,
+        "cost": 46.57,
+        "conversions": 1,
+        "conversion_value": 83
+      },
+      {
+        "date": "2026-04-05",
+        "clicks": 122,
+        "impressions": 3855,
+        "cost": 53.98,
+        "conversions": 3,
+        "conversion_value": 247
+      },
+      {
+        "date": "2026-04-06",
+        "clicks": 124,
+        "impressions": 3821,
+        "cost": 57.44,
+        "conversions": 3,
+        "conversion_value": 286
+      },
+      {
+        "date": "2026-04-07",
+        "clicks": 137,
+        "impressions": 4548,
+        "cost": 63,
+        "conversions": 3,
+        "conversion_value": 286
+      },
+      {
+        "date": "2026-04-08",
+        "clicks": 133,
+        "impressions": 4379,
+        "cost": 60.36,
+        "conversions": 2,
+        "conversion_value": 144
+      },
+      {
+        "date": "2026-04-09",
+        "clicks": 117,
+        "impressions": 3745,
+        "cost": 55.72,
+        "conversions": 2,
+        "conversion_value": 146
+      },
+      {
+        "date": "2026-04-10",
+        "clicks": 120,
+        "impressions": 3807,
+        "cost": 56,
+        "conversions": 2,
+        "conversion_value": 177
+      },
+      {
+        "date": "2026-04-11",
+        "clicks": 99,
+        "impressions": 3313,
+        "cost": 45.84,
+        "conversions": 2,
+        "conversion_value": 196
+      },
+      {
+        "date": "2026-04-12",
+        "clicks": 125,
+        "impressions": 4018,
+        "cost": 59.41,
+        "conversions": 3,
+        "conversion_value": 245
+      },
+      {
+        "date": "2026-04-13",
+        "clicks": 138,
+        "impressions": 4531,
+        "cost": 64.34,
+        "conversions": 4,
+        "conversion_value": 272
+      },
+      {
+        "date": "2026-04-14",
+        "clicks": 139,
+        "impressions": 4691,
+        "cost": 62.94,
+        "conversions": 3,
+        "conversion_value": 292
+      },
+      {
+        "date": "2026-04-15",
+        "clicks": 122,
+        "impressions": 3806,
+        "cost": 53.84,
+        "conversions": 2,
+        "conversion_value": 189
+      },
+      {
+        "date": "2026-04-16",
+        "clicks": 125,
+        "impressions": 4143,
+        "cost": 58.19,
+        "conversions": 3,
+        "conversion_value": 235
+      },
+      {
+        "date": "2026-04-17",
+        "clicks": 117,
+        "impressions": 3731,
+        "cost": 54.55,
+        "conversions": 2,
+        "conversion_value": 154
+      },
+      {
+        "date": "2026-04-18",
+        "clicks": 102,
+        "impressions": 3370,
+        "cost": 45.37,
+        "conversions": 2,
+        "conversion_value": 198
+      },
+      {
+        "date": "2026-04-19",
+        "clicks": 112,
+        "impressions": 3773,
+        "cost": 50.92,
+        "conversions": 2,
+        "conversion_value": 142
+      },
+      {
+        "date": "2026-04-20",
+        "clicks": 139,
+        "impressions": 4509,
+        "cost": 62.19,
+        "conversions": 3,
+        "conversion_value": 286
+      },
+      {
+        "date": "2026-04-21",
+        "clicks": 142,
+        "impressions": 4748,
+        "cost": 66.32,
+        "conversions": 3,
+        "conversion_value": 242
+      },
+      {
+        "date": "2026-04-22",
+        "clicks": 126,
+        "impressions": 4162,
+        "cost": 58.94,
+        "conversions": 2,
+        "conversion_value": 156
+      },
+      {
+        "date": "2026-04-23",
+        "clicks": 133,
+        "impressions": 4333,
+        "cost": 60.18,
+        "conversions": 4,
+        "conversion_value": 302
+      },
+      {
+        "date": "2026-04-24",
+        "clicks": 120,
+        "impressions": 3869,
+        "cost": 53.03,
+        "conversions": 2,
+        "conversion_value": 169
+      },
+      {
+        "date": "2026-04-25",
+        "clicks": 103,
+        "impressions": 3161,
+        "cost": 49.22,
+        "conversions": 1,
+        "conversion_value": 97
+      },
+      {
+        "date": "2026-04-26",
+        "clicks": 126,
+        "impressions": 4128,
+        "cost": 57.27,
+        "conversions": 1,
+        "conversion_value": 90
+      },
+      {
+        "date": "2026-04-27",
+        "clicks": 136,
+        "impressions": 4319,
+        "cost": 60.18,
+        "conversions": 3,
+        "conversion_value": 228
+      },
+      {
+        "date": "2026-04-28",
+        "clicks": 137,
+        "impressions": 4419,
+        "cost": 63.17,
+        "conversions": 2,
+        "conversion_value": 133
+      },
+      {
+        "date": "2026-04-29",
+        "clicks": 139,
+        "impressions": 4475,
+        "cost": 64.78,
+        "conversions": 2,
+        "conversion_value": 170
+      },
+      {
+        "date": "2026-04-30",
+        "clicks": 128,
+        "impressions": 4307,
+        "cost": 57.72,
+        "conversions": 2,
+        "conversion_value": 146
+      },
+      {
+        "date": "2026-05-01",
+        "clicks": 113,
+        "impressions": 3493,
+        "cost": 53,
+        "conversions": 3,
+        "conversion_value": 263
+      },
+      {
+        "date": "2026-05-02",
+        "clicks": 103,
+        "impressions": 3289,
+        "cost": 46.46,
+        "conversions": 2,
+        "conversion_value": 155
+      },
+      {
+        "date": "2026-05-03",
+        "clicks": 127,
+        "impressions": 4230,
+        "cost": 60.9,
+        "conversions": 2,
+        "conversion_value": 182
+      },
+      {
+        "date": "2026-05-04",
+        "clicks": 141,
+        "impressions": 4422,
+        "cost": 62.12,
+        "conversions": 4,
+        "conversion_value": 279
+      },
+      {
+        "date": "2026-05-05",
+        "clicks": 146,
+        "impressions": 4798,
+        "cost": 69.73,
+        "conversions": 3,
+        "conversion_value": 254
+      },
+      {
+        "date": "2026-05-06",
+        "clicks": 142,
+        "impressions": 4507,
+        "cost": 66.12,
+        "conversions": 3,
+        "conversion_value": 220
+      },
+      {
+        "date": "2026-05-07",
+        "clicks": 132,
+        "impressions": 4082,
+        "cost": 60,
+        "conversions": 2,
+        "conversion_value": 175
+      },
+      {
+        "date": "2026-05-08",
+        "clicks": 120,
+        "impressions": 3930,
+        "cost": 53.85,
+        "conversions": 3,
+        "conversion_value": 275
+      },
+      {
+        "date": "2026-05-09",
+        "clicks": 103,
+        "impressions": 3222,
+        "cost": 46.96,
+        "conversions": 2,
+        "conversion_value": 144
+      },
+      {
+        "date": "2026-05-10",
+        "clicks": 113,
+        "impressions": 3730,
+        "cost": 50.62,
+        "conversions": 3,
+        "conversion_value": 240
+      },
+      {
+        "date": "2026-05-11",
+        "clicks": 131,
+        "impressions": 4401,
+        "cost": 57.3,
+        "conversions": 1,
+        "conversion_value": 88
+      },
+      {
+        "date": "2026-05-12",
+        "clicks": 135,
+        "impressions": 4560,
+        "cost": 62.12,
+        "conversions": 3,
+        "conversion_value": 240
+      },
+      {
+        "date": "2026-05-13",
+        "clicks": 125,
+        "impressions": 3958,
+        "cost": 56.84,
+        "conversions": 2,
+        "conversion_value": 133
+      },
+      {
+        "date": "2026-05-14",
+        "clicks": 132,
+        "impressions": 4408,
+        "cost": 63.04,
+        "conversions": 3,
+        "conversion_value": 265
+      },
+      {
+        "date": "2026-05-15",
+        "clicks": 111,
+        "impressions": 3479,
+        "cost": 49.18,
+        "conversions": 2,
+        "conversion_value": 181
+      },
+      {
+        "date": "2026-05-16",
+        "clicks": 108,
+        "impressions": 3618,
+        "cost": 50.67,
+        "conversions": 3,
+        "conversion_value": 251
+      },
+      {
+        "date": "2026-05-17",
+        "clicks": 119,
+        "impressions": 3835,
+        "cost": 54.29,
+        "conversions": 2,
+        "conversion_value": 173
+      },
+      {
+        "date": "2026-05-18",
+        "clicks": 134,
+        "impressions": 4248,
+        "cost": 60.01,
+        "conversions": 2,
+        "conversion_value": 137
+      },
+      {
+        "date": "2026-05-19",
+        "clicks": 145,
+        "impressions": 4549,
+        "cost": 67.58,
+        "conversions": 3,
+        "conversion_value": 238
+      },
+      {
+        "date": "2026-05-20",
+        "clicks": 133,
+        "impressions": 4109,
+        "cost": 58.21,
+        "conversions": 2,
+        "conversion_value": 155
+      },
+      {
+        "date": "2026-05-21",
+        "clicks": 123,
+        "impressions": 4073,
+        "cost": 55.85,
+        "conversions": 3,
+        "conversion_value": 210
+      },
+      {
+        "date": "2026-05-22",
+        "clicks": 112,
+        "impressions": 3620,
+        "cost": 49.99,
+        "conversions": 1,
+        "conversion_value": 82
+      },
+      {
+        "date": "2026-05-23",
+        "clicks": 102,
+        "impressions": 3197,
+        "cost": 48.07,
+        "conversions": 2,
+        "conversion_value": 165
+      },
+      {
+        "date": "2026-05-24",
+        "clicks": 121,
+        "impressions": 3905,
+        "cost": 55.05,
+        "conversions": 2,
+        "conversion_value": 190
+      },
+      {
+        "date": "2026-05-25",
+        "clicks": 146,
+        "impressions": 4787,
+        "cost": 64.92,
+        "conversions": 4,
+        "conversion_value": 326
+      },
+      {
+        "date": "2026-05-26",
+        "clicks": 143,
+        "impressions": 4642,
+        "cost": 66.2,
+        "conversions": 3,
+        "conversion_value": 253
+      },
+      {
+        "date": "2026-05-27",
+        "clicks": 135,
+        "impressions": 4359,
+        "cost": 64.4,
+        "conversions": 4,
+        "conversion_value": 381
+      },
+      {
+        "date": "2026-05-28",
+        "clicks": 121,
+        "impressions": 3898,
+        "cost": 57.45,
+        "conversions": 2,
+        "conversion_value": 176
+      },
+      {
+        "date": "2026-05-29",
+        "clicks": 125,
+        "impressions": 4030,
+        "cost": 58.08,
+        "conversions": 3,
+        "conversion_value": 219
+      },
+      {
+        "date": "2026-05-30",
+        "clicks": 102,
+        "impressions": 3298,
+        "cost": 47.68,
+        "conversions": 2,
+        "conversion_value": 152
+      },
+      {
+        "date": "2026-05-31",
+        "clicks": 127,
+        "impressions": 4248,
+        "cost": 55.83,
+        "conversions": 3,
+        "conversion_value": 260
+      },
+      {
+        "date": "2026-06-01",
+        "clicks": 135,
+        "impressions": 4163,
+        "cost": 62.53,
+        "conversions": 3,
+        "conversion_value": 217
+      },
+      {
+        "date": "2026-06-02",
+        "clicks": 133,
+        "impressions": 4281,
+        "cost": 61.25,
+        "conversions": 2,
+        "conversion_value": 195
+      },
+      {
+        "date": "2026-06-03",
+        "clicks": 133,
+        "impressions": 4470,
+        "cost": 60.52,
+        "conversions": 3,
+        "conversion_value": 254
+      },
+      {
+        "date": "2026-06-04",
+        "clicks": 126,
+        "impressions": 4069,
+        "cost": 55.77,
+        "conversions": 3,
+        "conversion_value": 236
+      },
+      {
+        "date": "2026-06-05",
+        "clicks": 111,
+        "impressions": 3741,
+        "cost": 49.12,
+        "conversions": 2,
+        "conversion_value": 152
+      },
+      {
+        "date": "2026-06-06",
+        "clicks": 100,
+        "impressions": 3067,
+        "cost": 46.58,
+        "conversions": 1,
+        "conversion_value": 83
+      },
+      {
+        "date": "2026-06-07",
+        "clicks": 126,
+        "impressions": 3921,
+        "cost": 57.45,
+        "conversions": 2,
+        "conversion_value": 142
+      },
+      {
+        "date": "2026-06-08",
+        "clicks": 138,
+        "impressions": 4618,
+        "cost": 65.13,
+        "conversions": 2,
+        "conversion_value": 169
+      },
+      {
+        "date": "2026-06-09",
+        "clicks": 136,
+        "impressions": 4340,
+        "cost": 59.83,
+        "conversions": 2,
+        "conversion_value": 181
+      },
+      {
+        "date": "2026-06-10",
+        "clicks": 139,
+        "impressions": 4661,
+        "cost": 63.2,
+        "conversions": 3,
+        "conversion_value": 243
+      },
+      {
+        "date": "2026-06-11",
+        "clicks": 126,
+        "impressions": 3865,
+        "cost": 56.05,
+        "conversions": 2,
+        "conversion_value": 174
+      },
+      {
+        "date": "2026-06-12",
+        "clicks": 122,
+        "impressions": 4069,
+        "cost": 56.48,
+        "conversions": 2,
+        "conversion_value": 187
+      },
+      {
+        "date": "2026-06-13",
+        "clicks": 104,
+        "impressions": 3250,
+        "cost": 47.06,
+        "conversions": 2,
+        "conversion_value": 142
+      },
+      {
+        "date": "2026-06-14",
+        "clicks": 121,
+        "impressions": 3926,
+        "cost": 54.5,
+        "conversions": 1,
+        "conversion_value": 95
+      },
+      {
+        "date": "2026-06-15",
+        "clicks": 132,
+        "impressions": 4250,
+        "cost": 60.33,
+        "conversions": 3,
+        "conversion_value": 205
+      },
+      {
+        "date": "2026-06-16",
+        "clicks": 139,
+        "impressions": 4491,
+        "cost": 62.02,
+        "conversions": 2,
+        "conversion_value": 191
+      },
+      {
+        "date": "2026-06-17",
+        "clicks": 128,
+        "impressions": 3959,
+        "cost": 59.95,
+        "conversions": 3,
+        "conversion_value": 294
+      },
+      {
+        "date": "2026-06-18",
+        "clicks": 133,
+        "impressions": 4241,
+        "cost": 58.21,
+        "conversions": 2,
+        "conversion_value": 141
+      },
+      {
+        "date": "2026-06-19",
+        "clicks": 115,
+        "impressions": 3734,
+        "cost": 51.26,
+        "conversions": 3,
+        "conversion_value": 296
+      },
+      {
+        "date": "2026-06-20",
+        "clicks": 116,
+        "impressions": 3758,
+        "cost": 55.01,
+        "conversions": 1,
+        "conversion_value": 85
+      },
+      {
+        "date": "2026-06-21",
+        "clicks": 125,
+        "impressions": 4168,
+        "cost": 56.09,
+        "conversions": 3,
+        "conversion_value": 214
+      },
+      {
+        "date": "2026-06-22",
+        "clicks": 148,
+        "impressions": 4672,
+        "cost": 70.41,
+        "conversions": 2,
+        "conversion_value": 178
+      },
+      {
+        "date": "2026-06-23",
+        "clicks": 134,
+        "impressions": 4361,
+        "cost": 60.27,
+        "conversions": 3,
+        "conversion_value": 280
+      },
+      {
+        "date": "2026-06-24",
+        "clicks": 129,
+        "impressions": 4004,
+        "cost": 60.35,
+        "conversions": 3,
+        "conversion_value": 242
+      },
+      {
+        "date": "2026-06-25",
+        "clicks": 127,
+        "impressions": 4071,
+        "cost": 57.33,
+        "conversions": 3,
+        "conversion_value": 221
+      },
+      {
+        "date": "2026-06-26",
+        "clicks": 113,
+        "impressions": 3627,
+        "cost": 51.47,
+        "conversions": 1,
+        "conversion_value": 69
+      },
+      {
+        "date": "2026-06-27",
+        "clicks": 106,
+        "impressions": 3573,
+        "cost": 50.56,
+        "conversions": 1,
+        "conversion_value": 89
+      },
+      {
+        "date": "2026-06-28",
+        "clicks": 133,
+        "impressions": 4157,
+        "cost": 60.81,
+        "conversions": 3,
+        "conversion_value": 279
+      },
+      {
+        "date": "2026-06-29",
+        "clicks": 137,
+        "impressions": 4638,
+        "cost": 63.78,
+        "conversions": 2,
+        "conversion_value": 170
+      },
+      {
+        "date": "2026-06-30",
+        "clicks": 143,
+        "impressions": 4627,
+        "cost": 68.46,
+        "conversions": 3,
+        "conversion_value": 203
+      }
+    ],
+    "campaigns": [
+      {
+        "key": "Performance Max – Catalogue",
+        "type": "Performance Max",
+        "clicks": 3784,
+        "impressions": 141472,
+        "cost": 1838.66,
+        "conversions": 88,
+        "conversion_value": 7727,
+        "prev_clicks": 2707,
+        "prev_impressions": 102082,
+        "prev_cost": 1290.24,
+        "prev_conversions": 54,
+        "prev_conversion_value": 4428
+      },
+      {
+        "key": "Recherche – Suspensions et lampes",
+        "type": "Search",
+        "clicks": 2929,
+        "impressions": 43227,
+        "cost": 1723.75,
+        "conversions": 60,
+        "conversion_value": 4829,
+        "prev_clicks": 3158,
+        "prev_impressions": 47395,
+        "prev_cost": 1806.33,
+        "prev_conversions": 56,
+        "prev_conversion_value": 4605
+      },
+      {
+        "key": "Shopping – Meilleures ventes",
+        "type": "Shopping",
+        "clicks": 2319,
+        "impressions": 78595,
+        "cost": 1091.71,
+        "conversions": 68,
+        "conversion_value": 6037,
+        "prev_clicks": 2030,
+        "prev_impressions": 69270,
+        "prev_cost": 928.97,
+        "prev_conversions": 47,
+        "prev_conversion_value": 4074
+      },
+      {
+        "key": "Recherche – Marque",
+        "type": "Search",
+        "clicks": 1587,
+        "impressions": 7860,
+        "cost": 344.75,
+        "conversions": 60,
+        "conversion_value": 4829,
+        "prev_clicks": 1579,
+        "prev_impressions": 7292,
+        "prev_cost": 309.66,
+        "prev_conversions": 47,
+        "prev_conversion_value": 3719
+      },
+      {
+        "key": "Recherche – Luminaires extérieurs",
+        "type": "Search",
+        "clicks": 610,
+        "impressions": 11789,
+        "cost": 402.21,
+        "conversions": 3,
+        "conversion_value": 241,
+        "prev_clicks": 564,
+        "prev_impressions": 10937,
+        "prev_cost": 361.27,
+        "prev_conversions": 4,
+        "prev_conversion_value": 354
+      },
+      {
+        "key": "Remarketing – Display",
+        "type": "Display",
+        "clicks": 977,
+        "impressions": 110034,
+        "cost": 344.74,
+        "conversions": 5,
+        "conversion_value": 483,
+        "prev_clicks": 1240,
+        "prev_impressions": 127601,
+        "prev_cost": 464.47,
+        "prev_conversions": 7,
+        "prev_conversion_value": 531
+      }
+    ],
+    "keywords": [
+      {
+        "key": "suspension rotin",
+        "campaign": "Recherche – Suspensions et lampes",
+        "match_type": "Exact",
+        "quality_score": 9,
+        "clicks": 742,
+        "impressions": 8100,
+        "cost": 438.6,
+        "conversions": 21,
+        "conversion_value": 2480,
+        "prev_clicks": 610,
+        "prev_cost": 384.3,
+        "prev_conversions": 14
+      },
+      {
+        "key": "lampe de chevet",
+        "campaign": "Recherche – Suspensions et lampes",
+        "match_type": "Expression",
+        "quality_score": 7,
+        "clicks": 618,
+        "impressions": 11900,
+        "cost": 402.1,
+        "conversions": 14,
+        "conversion_value": 1120,
+        "prev_clicks": 655,
+        "prev_cost": 419.2,
+        "prev_conversions": 13
+      },
+      {
+        "key": "lampadaire salon",
+        "campaign": "Recherche – Suspensions et lampes",
+        "match_type": "Expression",
+        "quality_score": 6,
+        "clicks": 431,
+        "impressions": 9200,
+        "cost": 336.4,
+        "conversions": 9,
+        "conversion_value": 2150,
+        "prev_clicks": 470,
+        "prev_cost": 361.9,
+        "prev_conversions": 9
+      },
+      {
+        "key": "luminaire design",
+        "campaign": "Recherche – Suspensions et lampes",
+        "match_type": "Large",
+        "quality_score": 4,
+        "clicks": 389,
+        "impressions": 14800,
+        "cost": 307.5,
+        "conversions": 4,
+        "conversion_value": 510,
+        "prev_clicks": 402,
+        "prev_cost": 309.5,
+        "prev_conversions": 4
+      },
+      {
+        "key": "maison lumen",
+        "campaign": "Recherche – Marque",
+        "match_type": "Exact",
+        "quality_score": 10,
+        "clicks": 1530,
+        "impressions": 2650,
+        "cost": 306,
+        "conversions": 59,
+        "conversion_value": 4720,
+        "prev_clicks": 1410,
+        "prev_cost": 282,
+        "prev_conversions": 47
+      },
+      {
+        "key": "applique extérieure",
+        "campaign": "Recherche – Luminaires extérieurs",
+        "match_type": "Expression",
+        "quality_score": 5,
+        "clicks": 402,
+        "impressions": 7300,
+        "cost": 281.4,
+        "conversions": 2,
+        "conversion_value": 170,
+        "prev_clicks": 371,
+        "prev_cost": 252.3,
+        "prev_conversions": 3
+      },
+      {
+        "key": "lampe champignon",
+        "campaign": "Recherche – Suspensions et lampes",
+        "match_type": "Exact",
+        "quality_score": 8,
+        "clicks": 366,
+        "impressions": 4100,
+        "cost": 190.3,
+        "conversions": 11,
+        "conversion_value": 980,
+        "prev_clicks": 140,
+        "prev_cost": 77,
+        "prev_conversions": 4
+      }
+    ],
+    "search_terms": [
+      {
+        "key": "suspension rotin",
+        "campaign": "Recherche – Suspensions et lampes",
+        "clicks": 548,
+        "impressions": 5900,
+        "cost": 318.2,
+        "conversions": 17,
+        "conversion_value": 2010,
+        "prev_clicks": 452,
+        "prev_cost": 276,
+        "prev_conversions": 11
+      },
+      {
+        "key": "maison lumen",
+        "campaign": "Recherche – Marque",
+        "clicks": 1284,
+        "impressions": 2100,
+        "cost": 256.8,
+        "conversions": 51,
+        "conversion_value": 4080,
+        "prev_clicks": 1190,
+        "prev_cost": 238,
+        "prev_conversions": 40
+      },
+      {
+        "key": "lampe de chevet tactile",
+        "campaign": "Recherche – Suspensions et lampes",
+        "clicks": 287,
+        "impressions": 3600,
+        "cost": 180.8,
+        "conversions": 9,
+        "conversion_value": 760,
+        "prev_clicks": 211,
+        "prev_cost": 137.2,
+        "prev_conversions": 6
+      },
+      {
+        "key": "lampadaire arc",
+        "campaign": "Recherche – Suspensions et lampes",
+        "clicks": 164,
+        "impressions": 2700,
+        "cost": 129.6,
+        "conversions": 5,
+        "conversion_value": 1420,
+        "prev_clicks": 158,
+        "prev_cost": 123.2,
+        "prev_conversions": 4
+      },
+      {
+        "key": "lampe champignon orange",
+        "campaign": "Recherche – Suspensions et lampes",
+        "clicks": 198,
+        "impressions": 1900,
+        "cost": 98.9,
+        "conversions": 6,
+        "conversion_value": 540,
+        "prev_clicks": 61,
+        "prev_cost": 33.6,
+        "prev_conversions": 2
+      },
+      {
+        "key": "luminaire pas cher",
+        "campaign": "Recherche – Suspensions et lampes",
+        "clicks": 121,
+        "impressions": 5400,
+        "cost": 94.4,
+        "prev_clicks": 118,
+        "prev_cost": 90.9,
+        "prev_conversions": 0
+      },
+      {
+        "key": "luminaire occasion",
+        "campaign": "Recherche – Suspensions et lampes",
+        "clicks": 86,
+        "impressions": 3900,
+        "cost": 67.1,
+        "prev_clicks": 79,
+        "prev_cost": 60,
+        "prev_conversions": 0
+      },
+      {
+        "key": "applique solaire jardin",
+        "campaign": "Recherche – Luminaires extérieurs",
+        "clicks": 71,
+        "impressions": 1500,
+        "cost": 49.7,
+        "prev_clicks": 58,
+        "prev_cost": 39.4,
+        "prev_conversions": 0
+      }
+    ],
+    "devices": [
+      {
+        "key": "mobile",
+        "clicks": 8300,
+        "impressions": 279014,
+        "cost": 3619.87,
+        "conversions": 148,
+        "conversion_value": 11349,
+        "prev_clicks": 7443,
+        "prev_impressions": 251558,
+        "prev_cost": 3199.78,
+        "prev_conversions": 108,
+        "prev_conversion_value": 8147
+      },
+      {
+        "key": "desktop",
+        "clicks": 3418,
+        "impressions": 98244,
+        "cost": 1896.12,
+        "conversions": 128,
+        "conversion_value": 12073,
+        "prev_clicks": 3271,
+        "prev_impressions": 94790,
+        "prev_cost": 1703.11,
+        "prev_conversions": 99,
+        "prev_conversion_value": 8856
+      },
+      {
+        "key": "tablet",
+        "clicks": 488,
+        "impressions": 15719,
+        "cost": 229.83,
+        "conversions": 8,
+        "conversion_value": 724,
+        "prev_clicks": 564,
+        "prev_impressions": 18229,
+        "prev_cost": 258.05,
+        "prev_conversions": 8,
+        "prev_conversion_value": 708
+      }
+    ]
+  },
   "geo": {
     "ai_daily": [
       {
@@ -9583,6 +11382,13 @@
         "category": "seo"
       },
       {
+        "title": "Ne plus payer les recherches hors sujet dans Google Ads",
+        "description": "Ajouter « occasion », « pas cher » et « solaire » en mots-clés à exclure, puis reporter le budget économisé sur les campagnes de meilleures ventes.",
+        "priority": "medium",
+        "effort": "low",
+        "category": "ads"
+      },
+      {
         "title": "Recréer la page catégorie scandinave",
         "description": "Une page dédiée permettra de regagner la citation Perplexity perdue et les requêtes associées.",
         "priority": "medium",
@@ -9600,6 +11406,7 @@
     "section_notes": {
       "business_profile": "Les chiffres de la fiche Google concernent le showroom de Lyon. Les recherches et les avis sont affichés tels que rédigés par les clients.",
       "geo": "Le trafic IA est détecté à partir des sources GA4 (chatgpt.com, perplexity.ai…). Les tests de citation ont été réalisés manuellement le **25 septembre 2026**, sans être connecté.",
+      "google_ads": "Les chiffres Google Ads couvrent tout le compte. Les annonces Shopping apparaissent aussi dans la section Google Shopping : ne pas additionner les deux.",
       "merchant_center": "Les chiffres Merchant Center couvrent les fiches gratuites et les annonces Shopping. Les titres des produits sont ceux du flux produits.",
       "queries": "Les requêtes sont affichées telles que tapées par les internautes.",
       "technical": "La baisse des pages non indexées fait suite au nettoyage des sitemaps du 5 août. Les Core Web Vitals mobiles restent la priorité du T4."

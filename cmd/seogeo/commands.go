@@ -251,6 +251,8 @@ func mergeInto(into, key string, v any) ([]byte, error) {
 		r.MerchantCenter = v.(*model.MerchantCenter)
 	case "business_profile":
 		r.BusinessProfile = v.(*model.BusinessProfile)
+	case "google_ads":
+		r.GoogleAds = v.(*model.GoogleAds)
 	}
 	return json.MarshalIndent(r, "", "  ")
 }
@@ -445,6 +447,57 @@ func cmdImportGBP(args []string) error {
 		fmt.Fprintf(os.Stderr, "%s: %s table, %d rows\n", filepath.Base(p), res.Kind, res.Rows)
 	}
 	b, err := mergeInto(*into, "business_profile", bp)
+	if err != nil {
+		return err
+	}
+	return writeOutput(*out, append(b, '\n'))
+}
+
+func cmdImportGads(args []string) error {
+	fs := newFlagSet("import-gads", "<file.csv>... [-o gads.json] [--into data.json]")
+	out := fs.String("o", "", "output file (default stdout)")
+	into := fs.String("into", "", "report JSON to merge the data into (google_ads is updated); the result goes to -o")
+	kind := fs.String("kind", "", "table kind for every file: campaigns, ad_groups, keywords, search_terms, devices or daily (default: guessed)")
+	pos, err := parseInterspersed(fs, args)
+	if err != nil {
+		return err
+	}
+	if len(pos) == 0 {
+		fs.Usage()
+		return errSilent
+	}
+	var ads *model.GoogleAds
+	if *into != "" {
+		data, err := os.ReadFile(*into)
+		if err != nil {
+			return err
+		}
+		r, err := decodeReport(data)
+		if err != nil {
+			return err
+		}
+		ads = r.GoogleAds
+	}
+	for _, p := range pos {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		k := importer.GadsKind(*kind)
+		if k == "" {
+			k = importer.GuessGadsKind(filepath.Base(p))
+		}
+		next, res, err := importer.ParseGadsCSV(data, k, ads)
+		if err != nil && *kind == "" && k != "" {
+			next, res, err = importer.ParseGadsCSV(data, "", ads) // the file name was only a hint
+		}
+		if err != nil {
+			return fmt.Errorf("%s: %w", p, err)
+		}
+		ads = next
+		fmt.Fprintf(os.Stderr, "%s: %s table, %d rows\n", filepath.Base(p), res.Kind, res.Rows)
+	}
+	b, err := mergeInto(*into, "google_ads", ads)
 	if err != nil {
 		return err
 	}

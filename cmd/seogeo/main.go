@@ -37,6 +37,8 @@ Report commands:
              Convert Google Merchant Center CSV exports (performance, product statuses, issues, prices).
   import-gbp <file.csv>... [-o gbp.json] [--into data.json] [--kind performance|daily|keywords|reviews]
              Convert Google Business Profile CSV exports (performance per location, daily, search keywords, reviews).
+  import-gads <file.csv>... [-o gads.json] [--into data.json] [--kind campaigns|ad_groups|keywords|search_terms|devices|daily]
+             Convert Google Ads CSV downloads (campaigns, ad groups, keywords, search terms, devices, daily).
 
 Server commands:
   serve      [--port 8080] [--data ./data]   HTTP server: MCP endpoint /mcp (OAuth),
@@ -88,6 +90,8 @@ func main() {
 		err = cmdImportGMC(args)
 	case "import-gbp":
 		err = cmdImportGBP(args)
+	case "import-gads":
+		err = cmdImportGads(args)
 	case "serve":
 		err = cmdServe(args)
 	case "mcp":

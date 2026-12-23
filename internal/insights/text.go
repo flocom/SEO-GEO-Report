@@ -117,11 +117,15 @@ func buildInsights(r *model.Report, a *Analysis) []Insight {
 	if bp := r.BusinessProfile; bp != nil {
 		gbpInsights(w, bp)
 	}
+	if ads := r.GoogleAds; ads != nil {
+		gadsInsights(w, ads)
+	}
 	geoInsights(w, r, a)
 
-	// Optional sources (Bing, Merchant Center, Business Profile) are guaranteed up to
-	// maxOptional observations each on top of the balanced selection, so that
-	// adding them neither crowds out the others nor gets crowded out.
+	// Optional sources (Bing, Merchant Center, Business Profile, Google Ads) are
+	// guaranteed up to maxOptional observations each on top of the balanced
+	// selection, so that adding them neither crowds out the others nor gets
+	// crowded out.
 	all := append([]Insight(nil), w.out...)
 	out := selectInsights(w.out, maxInsights)
 	taken := map[string]int{}
@@ -147,7 +151,7 @@ func buildInsights(r *model.Report, a *Analysis) []Insight {
 
 // optionalSections are the sections of optional data sources, whose insights
 // are selected apart from the core ones.
-var optionalSections = map[string]bool{"bing": true, "merchant_center": true, "business_profile": true}
+var optionalSections = map[string]bool{"bing": true, "merchant_center": true, "business_profile": true, "google_ads": true}
 
 // selectInsights keeps at most max insights, sorted by weight desc, while
 // keeping the report balanced: the best insight of every section is kept

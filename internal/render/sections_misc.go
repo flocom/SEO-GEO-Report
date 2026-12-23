@@ -257,17 +257,16 @@ func (b *builder) glossary() *section {
 		return nil
 	}
 	entries := i18n.Glossary(b.lang)
-	if b.r.MerchantCenter == nil || b.r.BusinessProfile.IsEmpty() {
-		// Shopping terms only matter to sites that sell through Merchant
-		// Center, local terms to businesses with a Google Business Profile.
-		kept := entries[:0]
-		for _, e := range entries {
-			if (b.r.MerchantCenter != nil || !gmcGlossary[e.Key]) && b.gbpGlossaryKept(e.Key) {
-				kept = append(kept, e)
-			}
+	// Shopping terms only matter to sites that sell through Merchant Center,
+	// local terms to businesses with a Google Business Profile, advertising
+	// terms to Google Ads advertisers.
+	kept := entries[:0]
+	for _, e := range entries {
+		if (b.r.MerchantCenter != nil || !gmcGlossary[e.Key]) && b.gbpGlossaryKept(e.Key) && b.gadsGlossaryKept(e.Key) {
+			kept = append(kept, e)
 		}
-		entries = kept
 	}
+	entries = kept
 	return &section{ID: "glossary", Blocks: []block{{Kind: "glossary", Span: 12, Glossary: entries}}}
 }
 

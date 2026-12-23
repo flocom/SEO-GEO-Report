@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Google Ads section ("Google Ads (publicité)" / "Google Ads (advertising)"),
+  displayed only when Google Ads data is provided, between Google Business
+  Profile and AI visibility: spend, clicks, conversions, cost per conversion
+  and return on ad spend, daily clicks and spend, spend by campaign type,
+  conversions by campaign, impression share (and what was lost to budget or
+  ad rank), clicks by device, and tables of campaigns, ad groups, keywords
+  (with quality score) and search terms, where the spend that brought no
+  conversion is shown in red. Part 1 gets a "Results from ads" card, a
+  scorecard row and glossary terms. The key indicators hold eight cards at
+  most: the average ranking leaves the row when every source is present.
+- `google_ads` in the report format, MCP tools `set_google_ads` and
+  `import_google_ads_csv`, CLI command `import-gads` (campaigns, ad groups,
+  keywords, search terms, devices or daily tables; French or English headers,
+  comparison columns, "Total: Account" row).
+- `ads` category for actions and recommendations.
+
+### Changed
+- The progress index counts the results of the ads (conversions, else
+  clicks) with a small weight, never the amount spent.
+
+### Fixed
+- Critical product feed issues now have a red bar in their table, as intended.
+
 ## [0.3.1] - 2026-11-02
 
 ### Changed
