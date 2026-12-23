@@ -42,7 +42,7 @@ func stacked(o StackedOpts) template.HTML {
 	lx, ly := 0.0, barY+barH+24
 	for _, s := range segs {
 		label, _ := truncate(s.Label, W*0.5, size)
-		val := f(s.Value) + " · " + sharePct(s.Value, total, o.PctFormat)
+		val := valueShare(f(s.Value), sharePct(s.Value, total, o.PctFormat))
 		w := 16 + (textWidth(label, size)+textWidth(val, size))*1.08 + 12 + 24
 		if lx > 0 && lx+w > W {
 			lx = 0
@@ -92,9 +92,18 @@ func stacked(o StackedOpts) template.HTML {
 		hv.printf(`<rect class="sgc-hit" x="%s" y="%s" width="%s" height="18"/><g class="sgc-tip">`, n(it.x-3), n(it.y-13), n(lw))
 		hv.printf(`<rect class="sgc-hl" x="%s" y="%s" width="%s" height="18" rx="3"/>`, n(it.x-3), n(it.y-13), n(lw))
 		hv.printf(`<rect x="%s" y="%s" width="%s" height="%s" fill="%s" clip-path="url(#%s)"/>`, n(sp.x), n(barY), n(math.Max(sp.w, 0.5)), n(barH), esc(s.color), clip)
-		tooltip(&hv, sp.x+sp.w/2, barY+barH/2, W, H, s.Label, []tipRow{{key: s.color, value: f(s.Value) + " · " + sharePct(s.Value, total, o.PctFormat)}}, 12)
+		tooltip(&hv, sp.x+sp.w/2, barY+barH/2, W, H, s.Label, []tipRow{{key: s.color, value: valueShare(f(s.Value), sharePct(s.Value, total, o.PctFormat))}}, 12)
 		hv.raw(`</g></g>`)
 	}
 	c.closeHover(&hv)
 	return c.html()
+}
+
+// valueShare joins a value and its share, once when the values are already
+// percentages ("58 %" instead of "58 % · 58 %").
+func valueShare(value, share string) string {
+	if value == share {
+		return value
+	}
+	return value + " · " + share
 }

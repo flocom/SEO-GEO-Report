@@ -14,11 +14,11 @@ import (
 
 // Instructions are sent to clients at initialization (claude.ai shows them to
 // the model). Keep them short: the full guide is a tool / resource.
-const Instructions = `SEO & GEO Report formats data YOU provide into a beautiful, bilingual (French/English) HTML + PDF report about a website's visibility in Google (Search Console) and Bing (Bing Webmaster Tools), its traffic (GA4), its products in Google Shopping (Merchant Center, optional), its local visibility (Google Business Profile, optional) and its visibility in AI assistants (GEO: ChatGPT, Perplexity, Gemini, AI Overviews, Copilot...).
+const Instructions = `SEO & GEO Report formats data YOU provide into a beautiful, bilingual (French/English) HTML + PDF report about a website's visibility in Google (Search Console) and Bing (Bing Webmaster Tools), its traffic (GA4), its products in Google Shopping (Merchant Center, optional), its local visibility (Google Business Profile, optional), its paid ads (Google Ads, optional) and its visibility in AI assistants (GEO: ChatGPT, Perplexity, Gemini, AI Overviews, Copilot...).
 It NEVER connects to Google, Bing or any other service: all numbers come from the user (exports, screenshots, copy-paste) and you pass them through the tools.
-Start with get_report_guide (workflow, field conventions, what to ask the user), then create_report -> set_search_console / set_bing / set_analytics / set_merchant_center / set_business_profile / set_geo (or import_*_csv with raw CSV text) -> set_narrative -> validate_report -> render_report, and give the user the returned links. generate_report does everything in one call when you already have all the data.
+Start with get_report_guide (workflow, field conventions, what to ask the user), then create_report -> set_search_console / set_bing / set_analytics / set_merchant_center / set_business_profile / set_google_ads / set_geo (or import_*_csv with raw CSV text) -> set_narrative -> validate_report -> render_report, and give the user the returned links. generate_report does everything in one call when you already have all the data.
 Every report has two versions on the same page (selector at the top): Essential (key results in plain words, short PDF, opens by default) and Advanced (the full analysis). Always give the user both: view_essential_url and view_advanced_url, pdf_essential_url and pdf_advanced_url, and html_download_url (one file with both versions).
-Data with a native section goes to its tool, never to a free-text section (add_text_section): Google Business Profile -> set_business_profile, Bing Webmaster Tools -> set_bing, Google Merchant Center -> set_merchant_center.
+Data with a native section goes to its tool, never to a free-text section (add_text_section): Google Business Profile -> set_business_profile, Bing Webmaster Tools -> set_bing, Google Merchant Center -> set_merchant_center, Google Ads -> set_google_ads.
 Conventions: percentages in percent (3.2 = 3.2 %), dates YYYY-MM-DD, durations in seconds, every metric = {"current": x, "previous": y} where previous is the comparison period (drives the progress visuals).`
 
 // GuideMarkdown returns the full workflow guide, in English, for the model.
@@ -60,12 +60,14 @@ you collect the numbers from the user and pass them in.
    - ` + "`set_analytics`" + ` (or ` + "`import_analytics_csv`" + ` with a GA4 "Download CSV" export: channels, source/medium, landing pages, daily),
    - ` + "`set_merchant_center`" + ` (or ` + "`import_merchant_center_csv`" + ` with the raw text of a Google Merchant Center CSV export: performance by product / day / marketing method / category / country, products with their status, issues, price competitiveness) when the site sells products,
    - ` + "`set_business_profile`" + ` (or ` + "`import_business_profile_csv`" + ` with the raw text of a Google Business Profile CSV export: Performance / bulk insights per location, daily metrics, search keywords, reviews) when the business has a local Google profile (ex Google My Business),
+   - ` + "`set_google_ads`" + ` (or ` + "`import_google_ads_csv`" + ` with the raw text of a Google Ads CSV download: campaigns, ad groups, keywords, search terms, devices, or any of them segmented by day) when the site advertises on Google,
    - ` + "`set_geo`" + ` for AI visibility (AI referrals, citation checks, share of voice, AI Overviews, AI crawlers).
 4. ` + "`set_narrative`" + `: write the executive summary, highlights, concerns, actions done and
    recommendations **based on the numbers** (be specific, cite figures, plain language for
    non-experts). Add free Markdown sections with ` + "`add_text_section`" + ` if useful, but **never for
    data that has a native section**: Google Business Profile figures go to ` + "`set_business_profile`" + `,
-   Bing Webmaster Tools figures to ` + "`set_bing`" + `, Merchant Center figures to ` + "`set_merchant_center`" + `
+   Bing Webmaster Tools figures to ` + "`set_bing`" + `, Merchant Center figures to ` + "`set_merchant_center`" + `,
+   Google Ads figures to ` + "`set_google_ads`" + `
    (the native sections draw charts, compute progress and insights; a text section does not).
 5. ` + "`validate_report`" + ` → fix errors, consider warnings (missing previous values, ratios instead of percents...).
 6. ` + "`render_report`" + ` → returns the public links of the report, plus a summary of KPIs and
@@ -164,6 +166,22 @@ Several locations: the bulk "Insights" export (one row per store code) or Busine
 gives one row per location → ` + "`locations`" + ` (totals are summed). All of it goes to
 ` + "`business_profile`" + ` (set_business_profile or import_business_profile_csv), never to a free-text section.
 
+**Google Ads** (optional, only for sites that advertise on Google: it adds a "Google Ads" section and
+an ad results card in the key indicators). In Google Ads, set the date range and the comparison, then
+download each table as CSV (download icon above the table):
+- Campaigns: campaign, campaign type, clicks, impressions, cost, conversions, conversion value
+  (current + previous); add the columns "Search impr. share", "Search lost IS (budget)" and
+  "Search lost IS (rank)" if possible,
+- Insights and reports > Search terms: what people really typed, with clicks, cost and conversions,
+- Search keywords (match type, quality score), Ad groups, Devices,
+- the daily figures: the campaigns table with Segment > Time > Day, or the overview chart.
+Amounts are in ` + "`meta.currency`" + ` (never in micros). ` + "`roas`" + ` is a ratio: "Conv. value / cost" 4.2 means
+4.2, not 420. Totals are summed from the daily series, else the campaigns; CTR, cost per click,
+conversion rate, cost per conversion and ROAS are computed. Send ` + "`conversions: {current: 0}`" + ` when they are
+tracked but there were none, and leave conversions out when they are not tracked. Shopping ads may also
+appear in Merchant Center: do not add the two up.
+Put these numbers in ` + "`google_ads`" + ` (set_google_ads or import_google_ads_csv), not in a free-text section.
+
 **Google Analytics 4** (Reports > Acquisition > Traffic acquisition, Engagement > Landing page;
 with a comparison date range; "Share this report" > "Download file" > CSV):
 - totals: sessions, active users, new users, engaged sessions, engagement rate, average engagement
@@ -187,7 +205,7 @@ access) performed:
   last quarter"), mention the main driver and the main risk.
 - Highlights / concerns: one sentence each, with a figure.
 - Actions: what was done during the period (status done / in_progress / planned, category seo,
-  geo, technical, content, netlinking, ux, tracking).
+  geo, technical, content, netlinking, ads, ux, tracking).
 - Recommendations: concrete next steps with priority (high/medium/low) and effort.
 - ` + "`section_notes`" + `: short Markdown commentary displayed inside a built-in section (keys = section ids).
 - Custom sections (` + "`add_text_section`" + `): methodology, glossary additions, competitor analysis...

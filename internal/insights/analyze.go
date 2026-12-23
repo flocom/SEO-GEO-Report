@@ -13,7 +13,7 @@ const (
 	neutralPct      = 2.0 // |relative change| below 2 % is neutral
 	neutralPosition = 0.3 // |position change| below 0.3 is neutral
 	maxInsights     = 15  // core insights (Search Console, GA4, GEO)
-	maxOptional     = 3   // extra insights per optional source (Bing, Merchant Center, Business Profile)
+	maxOptional     = 3   // extra insights per optional source (Bing, Merchant Center, Business Profile, Google Ads)
 	topMovers       = 5
 )
 
@@ -105,6 +105,11 @@ func analyze(r *model.Report) Analysis {
 	// --- Google Business Profile KPIs
 	if r.BusinessProfile != nil {
 		gbpKPIs(&a, r.BusinessProfile)
+	}
+
+	// --- Google Ads KPIs
+	if r.GoogleAds != nil {
+		gadsKPIs(&a, r.GoogleAds)
 	}
 
 	// --- GEO
@@ -532,6 +537,11 @@ func progressIndex(r *model.Report, a *Analysis) *float64 {
 	// Business Profile interactions (calls, directions, website clicks) weigh
 	// as little: local visibility complements the website.
 	if m := gbpMain(r.BusinessProfile); m != nil && active(*m) {
+		comps = append(comps, comp{0.05, m, false})
+	}
+	// Google Ads count for what they bring (conversions, else clicks), never
+	// for what they cost, and weigh little: paid traffic follows the budget.
+	if m, _ := r.GoogleAds.Headline(); m != nil {
 		comps = append(comps, comp{0.05, m, false})
 	}
 

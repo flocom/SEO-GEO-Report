@@ -142,6 +142,7 @@ func init() {
 	registerScoreChannel(scoreBing)
 	registerScoreChannel(scoreShopping)
 	registerScoreChannel(scoreBusinessProfile)
+	registerScoreChannel(scoreGoogleAds)
 }
 
 // scoreFor fills a scorecard row from a metric. id selects the texts
@@ -260,6 +261,22 @@ func scoreBusinessProfile(b *builder) (scoreRow, bool) {
 	return scoreRow{}, false
 }
 
+// scoreGoogleAds is the "Google advertising" row: what the ads brought
+// (conversions), else the paid visits.
+func scoreGoogleAds(b *builder) (scoreRow, bool) {
+	if b.r.SectionHidden("google_ads") {
+		return scoreRow{}, false
+	}
+	m, conv := b.r.GoogleAds.Headline()
+	switch {
+	case m == nil:
+		return scoreRow{}, false
+	case conv:
+		return b.scoreFor("gads_conv", insights.KeyGadsConversions, m, "unit.gads_results", icoMegaphone), true
+	}
+	return b.scoreFor("gads", insights.KeyGadsClicks, m, "unit.visits", icoMegaphone), true
+}
+
 // scorecard is the "channel by channel" block of part 1.
 func (b *builder) scorecard() block {
 	var rows []scoreRow
@@ -341,6 +358,13 @@ func (b *builder) tileCandidates() []tileCandidate {
 	}
 	if bp := b.r.BusinessProfile; bp != nil && !b.r.SectionHidden("business_profile") {
 		addM("gbp.views", "gbp_views", bp.Totals.Views, b.num, 0.6, "count")
+	}
+	if ads := b.r.GoogleAds; ads != nil && !b.r.SectionHidden("google_ads") {
+		if m, conv := ads.Headline(); conv {
+			addM(insights.KeyGadsConversions, "gads_conversions", m, b.num, 0.7, "count")
+		} else {
+			addM(insights.KeyGadsClicks, "gads_clicks", m, b.num, 0.5, "count")
+		}
 	}
 	return out
 }

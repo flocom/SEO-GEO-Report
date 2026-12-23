@@ -53,7 +53,7 @@ func TestMerchantCenterSection(t *testing.T) {
 
 func TestMerchantCenterAbsentOrHidden(t *testing.T) {
 	r := example.Demo("en")
-	r.MerchantCenter = nil
+	r.MerchantCenter, r.GoogleAds = nil, nil
 	s := mustRender(t, r, Options{})
 	if strings.Contains(s, `id="sec-merchant_center"`) || strings.Contains(s, "Google Shopping clicks") || strings.Contains(s, "Offer ID") {
 		t.Error("no Merchant Center data: no section, no KPI card, no glossary terms")

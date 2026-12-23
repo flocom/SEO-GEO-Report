@@ -22,6 +22,7 @@ type Report struct {
 	Analytics       *Analytics       `json:"analytics,omitempty" jsonschema:"Data exported from Google Analytics 4 (traffic, engagement, conversions)"`
 	MerchantCenter  *MerchantCenter  `json:"merchant_center,omitempty" jsonschema:"Data exported from Google Merchant Center (product listings in Google Shopping: free listings and Shopping ads performance, product feed health, price competitiveness). Only for sites that sell products"`
 	BusinessProfile *BusinessProfile `json:"business_profile,omitempty" jsonschema:"Data from Google Business Profile (ex Google My Business: the business card shown in Google Search and Google Maps with address, opening hours and reviews). Maps to the profile's Performance page (views by Search / Maps and mobile / desktop, calls, website clicks, direction requests, messages, bookings, searches used to find the business) plus reviews and the profile checklist. Several locations are supported. Only for businesses with a profile; put GBP numbers here, never in a free-text section"`
+	GoogleAds       *GoogleAds       `json:"google_ads,omitempty" jsonschema:"Data exported from Google Ads (paid ads: spend, clicks, conversions, conversion value, campaigns, keywords, search terms). Only for sites that advertise on Google"`
 	GEO             *GEO             `json:"geo,omitempty" jsonschema:"Generative Engine Optimization data: traffic from AI assistants, citation checks in AI answers, share of voice"`
 	Narrative       *Narrative       `json:"narrative,omitempty" jsonschema:"Free text written by the analyst: executive summary, highlights, actions, recommendations, per-section notes"`
 	Sections        []TextSection    `json:"sections,omitempty" jsonschema:"Additional free-text sections (Markdown) inserted anywhere in the report"`
@@ -425,7 +426,7 @@ type Narrative struct {
 	Concerns         []string          `json:"concerns,omitempty" jsonschema:"Points of attention, one sentence each"`
 	Actions          []Action          `json:"actions,omitempty" jsonschema:"Work done or in progress during the period"`
 	Recommendations  []Recommendation  `json:"recommendations,omitempty" jsonschema:"Next steps"`
-	SectionNotes     map[string]string `json:"section_notes,omitempty" jsonschema:"Markdown commentary displayed inside a built-in section. Keys: summary, kpis, search_console, queries, pages, countries_devices, bing, analytics, channels, landing_pages, merchant_center, business_profile, geo, technical, actions, recommendations"`
+	SectionNotes     map[string]string `json:"section_notes,omitempty" jsonschema:"Markdown commentary displayed inside a built-in section. Keys: summary, kpis, search_console, queries, pages, countries_devices, bing, analytics, channels, landing_pages, merchant_center, business_profile, google_ads, geo, technical, actions, recommendations"`
 }
 
 // Action is a task performed for the site.
@@ -434,7 +435,7 @@ type Action struct {
 	Description string `json:"description,omitempty" jsonschema:"Markdown"`
 	Date        string `json:"date,omitempty" jsonschema:"YYYY-MM-DD"`
 	Status      string `json:"status,omitempty" jsonschema:"done, in_progress or planned. Defaults to done"`
-	Category    string `json:"category,omitempty" jsonschema:"seo, geo, technical, content, netlinking, ux, tracking"`
+	Category    string `json:"category,omitempty" jsonschema:"seo, geo, technical, content, netlinking, ads, ux, tracking"`
 	Impact      string `json:"impact,omitempty" jsonschema:"Observed or expected impact"`
 }
 
@@ -444,7 +445,7 @@ type Recommendation struct {
 	Description string `json:"description,omitempty" jsonschema:"Markdown"`
 	Priority    string `json:"priority,omitempty" jsonschema:"high, medium or low"`
 	Effort      string `json:"effort,omitempty" jsonschema:"low, medium or high"`
-	Category    string `json:"category,omitempty" jsonschema:"seo, geo, technical, content, netlinking, ux, tracking"`
+	Category    string `json:"category,omitempty" jsonschema:"seo, geo, technical, content, netlinking, ads, ux, tracking"`
 }
 
 // TextSection is a custom Markdown section.
@@ -452,7 +453,7 @@ type TextSection struct {
 	ID    string `json:"id,omitempty" jsonschema:"Identifier, generated when omitted"`
 	Title string `json:"title" jsonschema:"Section title"`
 	Body  string `json:"body" jsonschema:"Markdown content (lists, tables, links, bold...)"`
-	After string `json:"after,omitempty" jsonschema:"Built-in section after which this one is inserted: summary, kpis, search_console, queries, pages, countries_devices, bing, analytics, channels, landing_pages, merchant_center, business_profile, geo, technical, actions, recommendations. Use 'start' or 'end'. Defaults to 'end'"`
+	After string `json:"after,omitempty" jsonschema:"Built-in section after which this one is inserted: summary, kpis, search_console, queries, pages, countries_devices, bing, analytics, channels, landing_pages, merchant_center, business_profile, google_ads, geo, technical, actions, recommendations. Use 'start' or 'end'. Defaults to 'end'"`
 	Style string `json:"style,omitempty" jsonschema:"plain, info, success, warning or note. Defaults to plain"`
 }
 
@@ -477,6 +478,6 @@ const (
 // SectionIDs lists built-in sections in display order.
 var SectionIDs = []string{
 	"summary", "kpis", "search_console", "queries", "pages", "countries_devices", "bing",
-	"analytics", "channels", "landing_pages", "merchant_center", "business_profile", "geo", "technical",
+	"analytics", "channels", "landing_pages", "merchant_center", "business_profile", "google_ads", "geo", "technical",
 	"actions", "recommendations", "glossary",
 }

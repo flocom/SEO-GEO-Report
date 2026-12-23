@@ -158,7 +158,7 @@ type generateInput struct {
 
 type duplicateInput struct {
 	ReportID         string        `json:"report_id" jsonschema:"Report to copy"`
-	KeepData         bool          `json:"keep_data,omitempty" jsonschema:"Keep search_console, bing, analytics, merchant_center, business_profile and geo data (default false: cleared for the next period)"`
+	KeepData         bool          `json:"keep_data,omitempty" jsonschema:"Keep search_console, bing, analytics, merchant_center, business_profile, google_ads and geo data (default false: cleared for the next period)"`
 	KeepNarrative    bool          `json:"keep_narrative,omitempty" jsonschema:"Keep all narrative texts (default false: only pending actions and recommendations are kept)"`
 	Period           *model.Period `json:"period,omitempty" jsonschema:"New analysed period"`
 	ComparisonPeriod *model.Period `json:"comparison_period,omitempty" jsonschema:"New comparison period"`
@@ -209,7 +209,7 @@ func (s *Service) registerTools(srv *mcp.Server) {
 	mcp.AddTool(srv, &mcp.Tool{
 		Name:        "get_report_guide",
 		Title:       "Read the report guide",
-		Description: "Call this FIRST. Returns the workflow to build a SEO & GEO report with this server, the field conventions (percentages in percent: 3.2 = 3.2 %; dates YYYY-MM-DD; metrics as {current, previous}), the list of section ids, what to ask the user (which Google Search Console, GA4, Bing, Merchant Center and Google Business Profile exports, which AI citation checks), narrative tips and a compact JSON example. This server never fetches data itself: all numbers come from the user.",
+		Description: "Call this FIRST. Returns the workflow to build a SEO & GEO report with this server, the field conventions (percentages in percent: 3.2 = 3.2 %; dates YYYY-MM-DD; metrics as {current, previous}), the list of section ids, what to ask the user (which Google Search Console, GA4, Bing, Merchant Center, Google Business Profile and Google Ads exports, which AI citation checks), narrative tips and a compact JSON example. This server never fetches data itself: all numbers come from the user.",
 		Annotations: readOnly,
 	}, s.toolGuide)
 
@@ -267,6 +267,7 @@ func (s *Service) registerTools(srv *mcp.Server) {
 	}, s.toolSetGMC)
 
 	s.registerGBPTools(srv)
+	s.registerGadsTools(srv)
 
 	mcp.AddTool(srv, &mcp.Tool{
 		Name:  "set_geo",
@@ -289,7 +290,7 @@ func (s *Service) registerTools(srv *mcp.Server) {
 	mcp.AddTool(srv, &mcp.Tool{
 		Name:        "add_text_section",
 		Title:       "Add a free text section",
-		Description: "Add a custom Markdown section (methodology, competitor analysis, notes...). Place it with after = a built-in section id (summary, kpis, search_console, queries, pages, countries_devices, bing, analytics, channels, landing_pages, merchant_center, business_profile, geo, technical, actions, recommendations), start or end. Returns the section id. Never use it for data that has a native section: Google Business Profile, Bing Webmaster Tools and Merchant Center figures go to set_business_profile, set_bing and set_merchant_center.",
+		Description: "Add a custom Markdown section (methodology, competitor analysis, notes...). Place it with after = a built-in section id (summary, kpis, search_console, queries, pages, countries_devices, bing, analytics, channels, landing_pages, merchant_center, business_profile, google_ads, geo, technical, actions, recommendations), start or end. Returns the section id. Never use it for data that has a native section: Google Business Profile, Bing Webmaster Tools, Merchant Center and Google Ads figures go to set_business_profile, set_bing, set_merchant_center and set_google_ads.",
 		Annotations: additive,
 	}, s.toolAddSection)
 
@@ -364,7 +365,7 @@ func (s *Service) registerTools(srv *mcp.Server) {
 	mcp.AddTool(srv, &mcp.Tool{
 		Name:        "generate_report",
 		Title:       "Generate a report in one call",
-		Description: "One-shot: store a complete report (same JSON structure as the seogeo://schema resource: meta, search_console, bing, analytics, merchant_center, business_profile, geo, narrative, sections, options) and render it. Returns the report_id (editable afterwards with the set_* tools), the links of both report versions (Essential and Advanced, online and PDF), the HTML download and a summary of KPIs and insights. Use it when you already have all the data; otherwise prefer create_report + set_* tools.",
+		Description: "One-shot: store a complete report (same JSON structure as the seogeo://schema resource: meta, search_console, bing, analytics, merchant_center, business_profile, google_ads, geo, narrative, sections, options) and render it. Returns the report_id (editable afterwards with the set_* tools), the links of both report versions (Essential and Advanced, online and PDF), the HTML download and a summary of KPIs and insights. Use it when you already have all the data; otherwise prefer create_report + set_* tools.",
 		Annotations: additive,
 		Meta:        viewerMeta,
 	}, s.toolGenerate)
@@ -544,6 +545,7 @@ func (s *Service) toolCreate(_ context.Context, req *mcp.CallToolRequest, in cre
 		"set_analytics (or import_analytics_csv) with GA4 numbers",
 		"set_merchant_center (or import_merchant_center_csv) with Google Merchant Center numbers, if the site sells products in Google Shopping",
 		"set_business_profile (or import_business_profile_csv) with Google Business Profile numbers (views, calls, directions, reviews), if the business has a local Google profile",
+		"set_google_ads (or import_google_ads_csv) with Google Ads numbers (spend, clicks, conversions, campaigns, search terms), if the site advertises on Google",
 		"set_geo with AI visibility data (citation checks, AI referrals, share of voice)",
 		"set_narrative with the executive summary, highlights, actions and recommendations",
 		"validate_report then render_report",

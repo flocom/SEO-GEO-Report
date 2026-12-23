@@ -345,6 +345,7 @@ func stripPrevious(r *model.Report) {
 		mc.Issues[i].PrevProducts = nil
 	}
 	stripGBPPrevious(r.BusinessProfile)
+	stripGadsPrevious(r.GoogleAds)
 	for _, t := range []*model.GA4Totals{&ga.Totals, ga.OrganicTotals} {
 		for _, m := range []*model.Metric{t.Sessions, t.Users, t.NewUsers, t.EngagedSessions, t.EngagementRate, t.AvgEngagementTime, t.PageViews, t.KeyEvents, t.Revenue} {
 			if m != nil {
@@ -379,6 +380,7 @@ func TestAnalyzeDemo(t *testing.T) {
 		r.Normalize()
 		a := Analyze(r)
 		want := []string{KeyBingAICitations, KeyBingClicks, KeyBingCTR, KeyBingImpressions, KeyBingPosition, KeyGA4EngagementRate, KeyGA4KeyEvents, KeyGA4Organic, KeyGA4Revenue, KeyGA4Sessions, KeyGA4Users,
+			KeyGadsCPC, KeyGadsClicks, KeyGadsConversionRate, KeyGadsConversionValue, KeyGadsConversions, KeyGadsCost, KeyGadsCostPerConv, KeyGadsCTR, KeyGadsImpressions, KeyGadsROAS,
 			KeyGBPCalls, KeyGBPDirections, KeyGBPInteractions, KeyGBPRating, KeyGBPReviews, KeyGBPViews, KeyGBPWebsiteClicks,
 			KeyGEOAISessions, KeyGEOCitationRate, KeyGMCApprovedRate, KeyGMCClicks, KeyGMCConversions, KeyGMCCTR, KeyGMCImpressions, KeyGSCClicks, KeyGSCCTR, KeyGSCImpressions, KeyGSCIndexed, KeyGSCPosition}
 		if got := keys(a.KPIs); !slices.Equal(got, want) {
@@ -410,7 +412,7 @@ func TestAnalyzeDemo(t *testing.T) {
 		for _, in := range a.Insights {
 			sections[in.Section] = true
 		}
-		for _, s := range []string{"search_console", "queries", "analytics", "channels", "geo", "technical", "bing", "merchant_center", "business_profile"} {
+		for _, s := range []string{"search_console", "queries", "analytics", "channels", "geo", "technical", "bing", "merchant_center", "business_profile", "google_ads"} {
 			if !sections[s] {
 				t.Errorf("%s: no insight for section %s", lang, s)
 			}

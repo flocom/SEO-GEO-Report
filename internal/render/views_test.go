@@ -70,7 +70,7 @@ func TestViewsInOnePage(t *testing.T) {
 			}
 		}
 		for _, id := range []string{"part-2", "sec-review", "sec-search_console", "sec-queries", "sec-pages", "sec-bing", "sec-analytics",
-			"sec-merchant_center", "sec-business_profile", "sec-geo", "sec-technical", "sec-actions", "sec-recommendations", "sec-glossary", "sec-c-geo-method"} {
+			"sec-merchant_center", "sec-business_profile", "sec-google_ads", "sec-geo", "sec-technical", "sec-actions", "sec-recommendations", "sec-glossary", "sec-c-geo-method"} {
 			if c := cls[id]; !strings.Contains(c, "adv-only") {
 				t.Errorf("%s: %s should be advanced-only (class %q)", lang, id, c)
 			}

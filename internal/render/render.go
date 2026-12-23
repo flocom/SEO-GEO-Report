@@ -103,7 +103,7 @@ func templateFuncs(lang string) template.FuncMap {
 
 // majorSections start on a new printed page (in part 2).
 var majorSections = map[string]bool{
-	"summary": true, "search_console": true, "bing": true, "analytics": true, "merchant_center": true, "business_profile": true, "geo": true,
+	"summary": true, "search_console": true, "bing": true, "analytics": true, "merchant_center": true, "business_profile": true, "google_ads": true, "geo": true,
 	"technical": true, "actions": true, "glossary": true,
 }
 
@@ -258,6 +258,9 @@ func (b *builder) cover(opts Options) cover {
 	if !b.r.BusinessProfile.IsEmpty() {
 		c.Sources = append(c.Sources, b.t("src.gbp"))
 	}
+	if !b.r.GoogleAds.IsEmpty() {
+		c.Sources = append(c.Sources, b.t("src.gads"))
+	}
 	if b.r.GEO != nil {
 		c.Sources = append(c.Sources, b.t("src.geo"))
 	}
@@ -287,7 +290,7 @@ var anchorClean = regexp.MustCompile(`[^a-z0-9-]+`)
 var (
 	part1IDs = []string{"summary", "kpis", idAIGlance, idPlanGlance}
 	part2IDs = []string{idReview, "search_console", "queries", "pages", "countries_devices", "bing", "analytics",
-		"channels", "landing_pages", "merchant_center", "business_profile", "geo", "technical", "actions", "recommendations", "glossary"}
+		"channels", "landing_pages", "merchant_center", "business_profile", "google_ads", "geo", "technical", "actions", "recommendations", "glossary"}
 )
 
 // sections builds both parts: a banner followed by the built-in sections in
@@ -298,7 +301,8 @@ func (b *builder) sections() []*section {
 		"summary": b.summary, "kpis": b.kpis, idAIGlance: b.aiGlance, idPlanGlance: b.planGlance, idReview: b.review,
 		"search_console": b.searchConsole, "queries": b.queries, "pages": b.pages,
 		"countries_devices": b.countriesDevices, "bing": b.bing, "analytics": b.analytics, "channels": b.channels,
-		"landing_pages": b.landingPages, "merchant_center": b.merchantCenter, "business_profile": b.businessProfile, "geo": b.geo, "technical": b.technical, "actions": b.actions,
+		"landing_pages": b.landingPages, "merchant_center": b.merchantCenter, "business_profile": b.businessProfile,
+		"google_ads": b.googleAds, "geo": b.geo, "technical": b.technical, "actions": b.actions,
 		"recommendations": b.recommendations, "glossary": b.glossary,
 	}
 	known := map[string]bool{"start": true, "end": true}

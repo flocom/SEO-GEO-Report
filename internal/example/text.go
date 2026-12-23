@@ -89,6 +89,7 @@ On the business side, conversions are up %s and organic revenue follows the same
 				{Title: "Create comparison content for AI answers", Description: "Pages such as *Rattan vs wicker pendant* or *Which floor lamp for a cosy living room?* answer the prompts where competitors are cited.", Priority: "medium", Effort: "medium", Category: "geo"},
 				{Title: "Clean up the Merchant Center product feed", Description: "45 products are disapproved or limited in Google Shopping: align feed prices with the product pages, replace the images that are too small and add the 24 missing GTINs.", Priority: "medium", Effort: "low", Category: "technical"},
 				{Title: "Reply to every Google review and complete the Google profile", Description: "Only 74% of reviews get a reply: answer each one, the critical ones first. Add the special opening hours, the services and the attributes still missing from the profile.", Priority: "medium", Effort: "low", Category: "seo"},
+				{Title: "Stop paying for unrelated searches in Google Ads", Description: "Add “occasion” (second-hand), “pas cher” (cheap) and “solaire” (solar) as negative keywords and move the budget saved to the best-seller campaigns.", Priority: "medium", Effort: "low", Category: "ads"},
 				{Title: "Restore the Scandinavian category page", Description: "Re-create a dedicated landing page to win back the lost Perplexity citation and the associated queries.", Priority: "medium", Effort: "low", Category: "content"},
 				{Title: "Track AI assistants as a dedicated GA4 channel", Description: "Create a custom channel group so AI traffic is reported separately from Referral.", Priority: "low", Effort: "low", Category: "tracking"},
 			},
@@ -98,6 +99,7 @@ On the business side, conversions are up %s and organic revenue follows the same
 				"queries":          "Queries are shown as typed by users, in French.",
 				"merchant_center":  "Merchant Center figures cover free listings and Shopping ads. Product titles are shown as they appear in the (French) product feed.",
 				"business_profile": "Google Business Profile figures cover the Lyon showroom. Search terms and reviews are shown as customers wrote them, in French.",
+				"google_ads":       "Google Ads figures cover the whole account. Shopping ads also appear in the Google Shopping section: do not add the two up.",
 			},
 		}
 	}
@@ -137,6 +139,7 @@ Côté business, les conversions progressent de %s et le chiffre d'affaires de %
 			{Title: "Créer des contenus comparatifs pour les réponses IA", Description: "Des pages comme *Suspension rotin ou osier ?* ou *Quel lampadaire pour un salon cosy ?* répondent aux prompts où les concurrents sont cités.", Priority: "medium", Effort: "medium", Category: "geo"},
 			{Title: "Assainir le flux produits Merchant Center", Description: "45 produits sont refusés ou limités dans Google Shopping : aligner les prix du flux sur les fiches produits, remplacer les images trop petites et ajouter les 24 GTIN manquants.", Priority: "medium", Effort: "low", Category: "technical"},
 			{Title: "Répondre à tous les avis Google et compléter la fiche", Description: "Seuls 74 % des avis reçoivent une réponse : répondre à chacun, en commençant par les plus critiques. Ajouter les horaires exceptionnels, les services et les attributs qui manquent encore sur la fiche.", Priority: "medium", Effort: "low", Category: "seo"},
+			{Title: "Ne plus payer les recherches hors sujet dans Google Ads", Description: "Ajouter « occasion », « pas cher » et « solaire » en mots-clés à exclure, puis reporter le budget économisé sur les campagnes de meilleures ventes.", Priority: "medium", Effort: "low", Category: "ads"},
 			{Title: "Recréer la page catégorie scandinave", Description: "Une page dédiée permettra de regagner la citation Perplexity perdue et les requêtes associées.", Priority: "medium", Effort: "low", Category: "content"},
 			{Title: "Suivre les assistants IA comme un canal GA4 dédié", Description: "Créer un groupe de canaux personnalisé pour distinguer le trafic IA du trafic Referral.", Priority: "low", Effort: "low", Category: "tracking"},
 		},
@@ -146,6 +149,7 @@ Côté business, les conversions progressent de %s et le chiffre d'affaires de %
 			"queries":          "Les requêtes sont affichées telles que tapées par les internautes.",
 			"merchant_center":  "Les chiffres Merchant Center couvrent les fiches gratuites et les annonces Shopping. Les titres des produits sont ceux du flux produits.",
 			"business_profile": "Les chiffres de la fiche Google concernent le showroom de Lyon. Les recherches et les avis sont affichés tels que rédigés par les clients.",
+			"google_ads":       "Les chiffres Google Ads couvrent tout le compte. Les annonces Shopping apparaissent aussi dans la section Google Shopping : ne pas additionner les deux.",
 		},
 	}
 }

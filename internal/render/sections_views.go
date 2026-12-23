@@ -52,6 +52,8 @@ var essentialTerms = []struct {
 	{"gmc", func(r *model.Report) bool { return r.MerchantCenter != nil }},
 	{"gbp", func(r *model.Report) bool { return !r.BusinessProfile.IsEmpty() }},
 	{"gbp_interactions", func(r *model.Report) bool { return !r.BusinessProfile.IsEmpty() }},
+	{"gads", func(r *model.Report) bool { return !r.GoogleAds.IsEmpty() }},
+	{"gads_conversion", func(r *model.Report) bool { return !r.GoogleAds.IsEmpty() && r.GoogleAds.Totals.Conversions != nil }},
 }
 
 // glossaryEssential is the short glossary closing the essential version:

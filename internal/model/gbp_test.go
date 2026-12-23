@@ -100,7 +100,7 @@ func TestBusinessProfileValidate(t *testing.T) {
 	if !isSectionID("business_profile") {
 		t.Error("business_profile must be a section id")
 	}
-	if i, j := sectionIndex("merchant_center"), sectionIndex("business_profile"); i < 0 || j != i+1 || SectionIDs[j+1] != "geo" {
+	if i, j := sectionIndex("merchant_center"), sectionIndex("business_profile"); i < 0 || j != i+1 || SectionIDs[j+1] != "google_ads" {
 		t.Errorf("business_profile must follow merchant_center: %v", SectionIDs)
 	}
 	// A profile alone is enough data.

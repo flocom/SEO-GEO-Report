@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/github/license/flocom/SEO-GEO-Report)](LICENSE)
 [![Go version](https://img.shields.io/github/go-mod/go-version/flocom/SEO-GEO-Report)](go.mod)
 
-**Beautiful, bilingual (French / English) visibility reports for websites — SEO (Google Search Console, Bing Webmaster Tools), traffic (Google Analytics 4), Google Shopping (Google Merchant Center), local visibility (Google Business Profile) and GEO (visibility in AI assistants: ChatGPT, Perplexity, Gemini, Google AI Overviews…) — built with Claude.**
+**Beautiful, bilingual (French / English) visibility reports for websites — SEO (Google Search Console, Bing Webmaster Tools), traffic (Google Analytics 4), Google Shopping (Google Merchant Center), local visibility (Google Business Profile), advertising (Google Ads) and GEO (visibility in AI assistants: ChatGPT, Perplexity, Gemini, Google AI Overviews…) — built with Claude.**
 
 You export your data (or paste a table, or attach a screenshot), Claude reads it, fills the report and writes the analysis. The server turns it into a polished report: a hosted web page with a shareable link, a standalone HTML file and an A4 PDF.
 
@@ -18,10 +18,11 @@ You export your data (or paste a table, or attach a screenshot), Claude reads it
 
 - 📊 **Two reports in one**
   - **Part 1 – at a glance**: a visual, beginner-friendly summary for clients and managers: progress gauge, KPI cards with trends, plain-language takeaways, "how to read this chart" hints, glossary.
-  - **Part 2 – detailed analysis**: the technical part for SEO specialists: Google performance, queries, pages, countries and devices, Bing performance (with Copilot citations), traffic channels, landing pages, Google Shopping (Merchant Center), local visibility (Google Business Profile), AI visibility, Core Web Vitals, indexing, actions and recommendations.
+  - **Part 2 – detailed analysis**: the technical part for SEO specialists: Google performance, queries, pages, countries and devices, Bing performance (with Copilot citations), traffic channels, landing pages, Google Shopping (Merchant Center), local visibility (Google Business Profile), advertising (Google Ads), AI visibility, Core Web Vitals, indexing, actions and recommendations.
 - 🤖 **GEO, built in**: traffic from AI assistants is detected automatically in your GA4 sources (chatgpt.com, perplexity.ai, gemini.google.com…), and the report also covers AI citation checks, share of voice, AI Overviews, AI crawler hits and the Bing Webmaster Tools AI Performance report (how often Microsoft Copilot cites your pages, and for which grounding queries).
 - 🛍️ **Google Shopping, when you sell products**: with Google Merchant Center data, a dedicated section shows product clicks and impressions (free listings vs Shopping ads), top products, product feed health (approved / limited / disapproved products and the issues to fix first) and price competitiveness against the market; Part 1 gets a "Google Shopping clicks" card. Nothing is shown without Merchant Center data.
 - 📍 **Local visibility, when you have a Google profile**: with Google Business Profile data (ex Google My Business), a dedicated section explains in plain words what the Google profile is and shows its views per day, where people found you (Google Search or Maps, mobile or desktop), what they did (calls, directions, website clicks, messages, bookings), the local searches that show the profile, the reviews (average rating with stars, star breakdown, new reviews, reply rate, latest reviews kept as written) and the profile checklist; several locations get a comparison table. Part 1 gets a "Google profile actions" card. Nothing is shown without Business Profile data.
+- 📣 **Google Ads, when you advertise**: with Google Ads data, a dedicated section shows what you spent and what it brought in (clicks, conversions, cost per conversion, return on ad spend), daily clicks and spend, the split by campaign type and device, the impression share lost to budget or ad rank, and the campaigns, keywords and search terms, with the spend that brought no result in red. Part 1 gets a "Results from ads" card. Nothing is shown without Google Ads data.
 - 🎚️ **Two versions on the same page: Essential and Advanced**: a selector at the top of the report switches between the **Essential** version (cover, Part 1 and a short glossary: what a business owner needs, no dense tables, a PDF of a few pages) and the **Advanced** version (the full report with the detailed analysis). It works without JavaScript, in the downloaded HTML file too, with the keyboard, and printing prints the version on screen. The report opens on the Essential version by default (`options.default_view`, `?view=essential|advanced`, `--view`), and Claude gives both links: online views, essential PDF, full PDF.
 - 🌍 **French and English**: one data file, rendered in either language (`?lang=en`).
 - 📄 **HTML and PDF export**: hosted page, self-contained HTML file (inline CSS and SVG charts, works offline) and print-ready PDF (Chromium is included in the Docker image).
@@ -31,7 +32,7 @@ You export your data (or paste a table, or attach a screenshot), Claude reads it
 - 🔄 **Automatic updates**: Watchtower pulls new releases from GHCR, and the home page tells you when a new version is out.
 - 🧭 **URL auto-detection**: no base URL to configure. The public URL comes from `X-Forwarded-*` / `Forwarded` / `Host` headers, so it works behind Cloudflare Tunnel, Caddy, Traefik or nginx.
 - 🖼️ **Favicon**: the site's icon is fetched once and embedded in the report, with SSRF protection.
-- 🧰 **CLI**: render, validate and import Search Console / Bing Webmaster Tools / GA4 / Merchant Center / Business Profile CSV exports from the command line.
+- 🧰 **CLI**: render, validate and import Search Console / Bing Webmaster Tools / GA4 / Merchant Center / Business Profile / Google Ads CSV exports from the command line.
 
 ## Screenshots
 
@@ -151,13 +152,13 @@ or fully local over stdio:
 
 > **You:** Build the SEO & GEO report of maison-lumen.fr for July–September, compared with the previous quarter, in English.
 >
-> **Claude:** *(reads the guide)* I need: 1) your Search Console export (Performance → Search results → Compare dates → Export); 2) your GA4 export (Traffic acquisition by channel and by source / medium, landing pages); 3) if you sell products, your Google Merchant Center exports (performance by product and by day, products with their status, issues, price competitiveness); 4) if you have a shop or an office, your Google Business Profile figures (Performance page: views, calls, directions, website clicks, searches; reviews); 5) if you have them, a few checks in ChatGPT / Perplexity / Gemini: is your site cited?
+> **Claude:** *(reads the guide)* I need: 1) your Search Console export (Performance → Search results → Compare dates → Export); 2) your GA4 export (Traffic acquisition by channel and by source / medium, landing pages); 3) if you sell products, your Google Merchant Center exports (performance by product and by day, products with their status, issues, price competitiveness); 4) if you have a shop or an office, your Google Business Profile figures (Performance page: views, calls, directions, website clicks, searches; reviews); 5) if you advertise on Google, your Google Ads downloads (campaigns, search terms, keywords, devices); 6) if you have them, a few checks in ChatGPT / Perplexity / Gemini: is your site cited?
 >
 > **You:** *(attaches the Search Console zip, two GA4 CSV files and pastes a table of AI checks)*
 >
 > **Claude:** *(create_report → import_search_console_csv → import_analytics_csv → set_geo → set_narrative → validate_report → render_report)* Here is your report, in two versions: Essential (key results, for you) and Advanced (the full analysis, for your team), each online and as a PDF, plus the HTML file. Key takeaways: Google clicks +36 %, AI-assistant traffic ×2.6 (led by ChatGPT), click-through rate slipping on your most viewed pages…
 
-**Tools:** `get_report_guide`, `create_report`, `update_meta`, `set_search_console`, `set_bing`, `set_analytics`, `set_merchant_center`, `set_business_profile`, `set_geo`, `set_narrative`, `add_text_section`, `update_text_section`, `remove_text_section`, `set_options`, `import_search_console_csv`, `import_bing_csv`, `import_merchant_center_csv`, `import_business_profile_csv`, `import_analytics_csv`, `validate_report`, `render_report`, `generate_report`, `get_report`, `list_reports`, `duplicate_report`, `delete_report`.
+**Tools:** `get_report_guide`, `create_report`, `update_meta`, `set_search_console`, `set_bing`, `set_analytics`, `set_merchant_center`, `set_business_profile`, `set_google_ads`, `set_geo`, `set_narrative`, `add_text_section`, `update_text_section`, `remove_text_section`, `set_options`, `import_search_console_csv`, `import_bing_csv`, `import_merchant_center_csv`, `import_business_profile_csv`, `import_google_ads_csv`, `import_analytics_csv`, `validate_report`, `render_report`, `generate_report`, `get_report`, `list_reports`, `duplicate_report`, `delete_report`.
 
 **Prompt:** `create_seo_geo_report`.
 
@@ -190,6 +191,7 @@ seogeo import-bing bing-exports/ --into data.json -o data.json   # zip, folder o
 seogeo import-ga4 channels.csv sources.csv --into data.json -o data.json
 seogeo import-gmc products.csv daily.csv statuses.csv issues.csv --into data.json -o data.json
 seogeo import-gbp performance.csv keywords.csv reviews.csv --into data.json -o data.json   # Business Profile
+seogeo import-gads campaigns.csv search-terms.csv daily.csv --into data.json -o data.json   # Google Ads
 seogeo serve                                # HTTP server (MCP /mcp, OAuth, hosted reports)
 seogeo mcp                                  # MCP over stdio
 seogeo version                              # version + update check
@@ -209,6 +211,7 @@ A report is a JSON document. Run `seogeo schema` for the full schema; [`examples
 | `analytics` | totals (all channels and organic), daily series, channels, source / medium, landing pages |
 | `merchant_center` | Google Merchant Center (optional): totals (clicks, impressions, CTR, conversions, conversion value), daily series, programs (free listings, Shopping ads…), products, categories, brands, countries, `product_status` (approved / limited / not approved / pending), `issues`, `price_benchmarks` |
 | `business_profile` | Google Business Profile (optional): totals (views split by Google Search / Maps and mobile / desktop, interactions, calls, website clicks, direction requests, messages, bookings, food orders), `locations` (one row per establishment), daily series, `search_keywords` (with `below_threshold` for "<15"), `reviews` (average rating, total and new reviews, reply rate, star distribution, recent reviews), posts, photos, `profile_completeness`, `checklist` |
+| `google_ads` | Google Ads (optional): totals (clicks, impressions, cost, conversions, conversion value, impression share and the shares lost to budget and rank; CTR, cost per click, conversion rate, cost per conversion and ROAS are computed), daily series, `campaigns`, `ad_groups`, `keywords` (match type, quality score), `search_terms`, `devices`. Amounts are in `meta.currency` |
 | `geo` | AI-assistant traffic, citation checks, share of voice, AI Overviews, AI crawlers |
 | `narrative` | executive summary, highlights, concerns, actions, recommendations, per-section notes (Markdown) |
 | `sections`, `options` | free Markdown sections; display options |
@@ -294,6 +297,7 @@ To use it from claude.ai, yes: any machine running Docker with an HTTPS URL. A C
 - GA4: Traffic acquisition (channel group and source / medium), Landing pages, with a comparison range.
 - Google Merchant Center (optional, if you sell products), with a comparison range: Performance by product, by day and by marketing method (free listings / Shopping ads), optionally by category or country; Products → All products (download, with the status of each product); Products → Needs attention (issues and number of products affected); Price competitiveness (your price vs the benchmark price). The CSV files are imported as they are (French or English).
 - Google Business Profile (optional, for local businesses): the profile's **Performance** page for the period (views by Google Search / Maps and mobile / desktop, calls, direction requests, website clicks, messages, bookings, and the search terms with their number of searches), the reviews (average rating, number of reviews, new reviews, reply rate, a few recent reviews) and the profile checklist. With several locations, the bulk "Insights" export gives one row per store. CSV exports (performance, daily metrics, search keywords, reviews) are imported as they are, in French or English. Claude puts these figures in the native section, not in a free-text section.
+- Google Ads (optional, for sites that advertise): the **Campaigns**, **Search terms**, **Search keywords**, **Ad groups** and **Devices** tables for the period, with the comparison, and the campaigns segmented by day for the daily charts. Add the search impression share columns if you can. The CSV downloads are imported as they are, in French or English.
 - Optionally, a few AI citation checks.
 
 Claude asks for what's missing.
