@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
 ### Added
 - Google Ads section ("Google Ads (publicité)" / "Google Ads (advertising)"),
   displayed only when Google Ads data is provided, between Google Business
@@ -286,7 +288,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - CLI: `render`, `validate`, `example`, `schema`, `import-gsc`, `import-ga4`, `serve`, `mcp`, `version`.
 - Zero-config Docker image (`ghcr.io/flocom/seo-geo-report`, amd64 / arm64), Watchtower auto-updates and in-app new-version notice.
 
-[Unreleased]: https://github.com/flocom/SEO-GEO-Report/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/flocom/SEO-GEO-Report/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/flocom/SEO-GEO-Report/compare/v0.3.1...v0.4.0
+[0.3.1]: https://github.com/flocom/SEO-GEO-Report/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/flocom/SEO-GEO-Report/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/flocom/SEO-GEO-Report/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/flocom/SEO-GEO-Report/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/flocom/SEO-GEO-Report/compare/v0.1.1...v0.1.2
